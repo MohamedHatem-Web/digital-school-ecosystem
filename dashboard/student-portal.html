@@ -117,10 +117,10 @@
               </div>
               <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
                 <button type="button" class="btn btn-outline btn-sm" id="print-my-cert-btn" style="padding: 4px 10px; font-size: 12px;">
-                  🖨️ استخراج إفادة قيد رسمية (PDF)
+                  🖨️ طباعة / حفظ إفادة قيد رسمية (PDF)
                 </button>
                 <button type="button" class="btn btn-primary btn-sm" id="print-my-report-card-btn" style="padding: 4px 10px; font-size: 12px;">
-                  🎓 استخراج بيان الدرجات والتقرير الأكاديمي (PDF)
+                  🎓 طباعة / حفظ بيان الدرجات والتقرير الأكاديمي (PDF)
                 </button>
               </div>
             </div>
@@ -330,6 +330,7 @@
     import { getCurrentUser } from '../js/auth.js';
     import { DEFAULT_SCHOOL_ID } from '../js/services/school-service.js';
     import { getStudents } from '../js/services/student-service.js';
+    import { getSchoolClasses } from '../js/services/academic-service.js';
     import { getTabletDevices } from '../js/services/tablet-service.js';
     import { getStudentGrades } from '../js/services/grade-service.js';
     import { getStudentAttendanceHistory } from '../js/services/attendance-service.js';
@@ -601,13 +602,21 @@
             siblingEl.textContent = myStudent.hasSiblings ? 'لديك أخ أو أخت مسجل/ة بالمدرسة' : '—';
           }
 
-          const attendanceRecords = await getStudentAttendanceHistory(myStudent.code, schoolId);
+          const [attendanceRecords, schoolClasses] = await Promise.all([
+            getStudentAttendanceHistory(myStudent.code, schoolId),
+            getSchoolClasses(schoolId).catch(() => []),
+          ]);
+          const classNameMap = new Map((schoolClasses || []).map((c) => [c.id, c.name || c.grade || c.id]));
           const attendanceContainer = document.getElementById('student-attendance-container');
           const attendanceSummary = document.getElementById('student-attendance-summary');
           const dailyRecords = attendanceRecords.filter((record) => record.phase === 'arrival');
+          const lessonRecords = attendanceRecords.filter((record) => record.phase === 'lesson');
           const escapedDays = new Set(attendanceRecords.filter((record) => record.status === 'escaped').map((record) => record.date)).size;
           const absentDays = dailyRecords.filter((record) => ['absent', 'absent_unexcused', 'absent_excused'].includes(record.status)).length;
-          if (attendanceSummary) attendanceSummary.textContent = `${dailyRecords.length} أيام بوابة · ${absentDays} غياب · ${escapedDays} أيام هروب مؤكدة`;
+          const lessonAbsentCount = lessonRecords.filter((record) => ['absent', 'absent_unexcused', 'absent_excused'].includes(record.status)).length;
+          if (attendanceSummary) {
+            attendanceSummary.textContent = `${dailyRecords.length} أيام بوابة · ${absentDays} غياب يومي · ${lessonAbsentCount} غياب حصص · ${escapedDays} أيام هروب مؤكدة`;
+          }
           if (attendanceContainer) {
             attendanceContainer.innerHTML = attendanceRecords.length ? `
               <div class="table-wrap" style="border:none;">
@@ -617,7 +626,8 @@
                     const statusClass = record.escapeReview === 'pending' ? 'badge-warning' : record.status === 'escaped' ? 'badge-danger' : ['absent', 'absent_unexcused', 'absent_excused'].includes(record.status) ? 'badge-warning' : 'badge-success';
                     const statusLabel = record.escapeReview === 'pending' ? 'غياب الحصة قيد المراجعة' : statusLabels[record.status] || 'غير محدد';
                     const attendancePhase = record.phase === 'arrival' ? 'البوابة / شؤون الطلاب' : record.phase === 'lesson' ? `الحصة ${record.lessonId || '1'}` : 'الفصل';
-                    return `<tr><td>${record.date || '—'}</td><td>${record.classId || '—'}</td><td>${attendancePhase}</td><td><span class="badge ${statusClass}">${statusLabel}</span></td></tr>`;
+                    const resolvedClassName = record.className || classNameMap.get(record.classId) || myStudent.className || record.classId || '—';
+                    return `<tr><td>${record.date || '—'}</td><td>${resolvedClassName}</td><td>${attendancePhase}</td><td><span class="badge ${statusClass}">${statusLabel}</span></td></tr>`;
                   }).join('')}</tbody>
                 </table>
               </div>

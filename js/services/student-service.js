@@ -182,9 +182,28 @@ export async function updateStudent(updatePayload, schoolId = DEFAULT_SCHOOL_ID)
     throw new Error('اختر اللغة الأجنبية الثانية: فرنساوي أو ألماني أو إيطالي.');
   }
   const nidCalc = updatePayload.nationalId ? extractStudentDetailsFromNID(updatePayload.nationalId) : null;
+  let resolvedClassId = String(updatePayload.classId || current.classId || '').trim();
+  let resolvedClassName = String(updatePayload.className || current.className || '').trim();
+  let resolvedGradeName = String(updatePayload.gradeName || current.gradeName || '').trim();
+  const targetGrade = updatePayload.grade || current.grade;
+  if ((!resolvedClassId || updatePayload.grade !== current.grade) && targetGrade) {
+    const classes = await getSchoolClasses(schoolId).catch(() => []);
+    const matched = classes.find((c) => {
+      const placement = c.grade && !String(c.name).includes(c.grade) ? `${c.grade} — ${c.name}` : c.name;
+      return c.id === resolvedClassId || placement === targetGrade || c.name === targetGrade;
+    });
+    if (matched) {
+      resolvedClassId = matched.id;
+      resolvedClassName = matched.name || resolvedClassName;
+      resolvedGradeName = matched.grade || resolvedGradeName;
+    }
+  }
 
   const updatedStudent = {
     ...current,
+    classId: resolvedClassId,
+    className: resolvedClassName,
+    gradeName: resolvedGradeName,
     name: cleanName,
     email: generateOfficialStudentEmail(cleanCode),
     nationalId: updatePayload.nationalId !== undefined ? String(updatePayload.nationalId).trim() : current.nationalId,
@@ -369,6 +388,23 @@ export async function registerStudent(studentPayload, schoolId = DEFAULT_SCHOOL_
   const gender = studentPayload.gender || (nidCalc ? nidCalc.gender : 'ذكر');
   const ageOct1 = studentPayload.ageOct1 || (nidCalc ? nidCalc.ageOct1 : '');
 
+  let resolvedClassId = String(studentPayload.classId || '').trim();
+  let resolvedClassName = String(studentPayload.className || '').trim();
+  let resolvedGradeName = String(studentPayload.gradeName || '').trim();
+  if (!resolvedClassId) {
+    const classes = await getSchoolClasses(schoolId).catch(() => []);
+    const targetGrade = String(studentPayload.grade || '').trim();
+    const matched = classes.find((c) => {
+      const placement = c.grade && !String(c.name).includes(c.grade) ? `${c.grade} — ${c.name}` : c.name;
+      return placement === targetGrade || c.name === targetGrade;
+    });
+    if (matched) {
+      resolvedClassId = matched.id;
+      resolvedClassName = matched.name || resolvedClassName;
+      resolvedGradeName = matched.grade || resolvedGradeName;
+    }
+  }
+
   const studentData = {
     id: studentId,
     name: cleanName,
@@ -383,6 +419,9 @@ export async function registerStudent(studentPayload, schoolId = DEFAULT_SCHOOL_
     address: studentPayload.address || 'القاهرة الجديدة',
     studentPhone: studentPayload.studentPhone || '',
     grade: String(studentPayload.grade).trim(),
+    classId: resolvedClassId,
+    className: resolvedClassName,
+    gradeName: resolvedGradeName,
     status: studentPayload.status || 'enrolled',
     admissionType: studentPayload.admissionType || (studentPayload.status === 'transferred' ? 'transfer_in' : studentPayload.status === 'transferred_out' ? 'transfer_out' : 'new'),
     academicYear: studentPayload.academicYear || '2026/2027',

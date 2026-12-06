@@ -1,0 +1,435 @@
+[
+  {
+    "_id": "att_arrival_2026-11-26_cls_demo_sec1_1",
+    "id": "att_arrival_2026-11-26_cls_demo_sec1_1",
+    "revisions": [
+      {
+        "changes": [
+          {
+            "studentCode": "2026101",
+            "studentName": "يوسف أحمد المنشاوي",
+            "to": "absent_unexcused",
+            "from": "present"
+          }
+        ],
+        "editedByRole": "student_affairs",
+        "editedAt": "2026-11-26T03:39:24.422Z",
+        "editedBy": "أ. محمود عبد الرحمن سالم"
+      },
+      {
+        "editedBy": "أ. محمود عبد الرحمن سالم",
+        "editedAt": "2026-11-26T03:39:40.136Z",
+        "editedByRole": "student_affairs",
+        "changes": [
+          {
+            "from": "absent_unexcused",
+            "to": "present",
+            "studentCode": "2026101",
+            "studentName": "يوسف أحمد المنشاوي"
+          }
+        ]
+      }
+    ],
+    "updatedAt": {
+      "seconds": 1795664381,
+      "nanoseconds": 502000000
+    },
+    "editedBy": "أ. محمود عبد الرحمن سالم",
+    "timestamp": "2026-11-26T03:39:40.136Z",
+    "academicYear": "2026/2027",
+    "lessonId": "",
+    "records": [
+      {
+        "studentName": "يوسف أحمد المنشاوي",
+        "grade": "الصف الأول الثانوي",
+        "academicYear": "2026/2027",
+        "date": "2026-11-26",
+        "phase": "arrival",
+        "status": "present",
+        "lessonId": "",
+        "studentCode": "2026101",
+        "className": "فصل 1/1",
+        "classId": "cls_demo_sec1_1"
+      },
+      {
+        "academicYear": "2026/2027",
+        "phase": "arrival",
+        "grade": "الصف الأول الثانوي",
+        "classId": "cls_demo_sec1_1",
+        "studentCode": "990114002",
+        "className": "فصل 1/1",
+        "date": "2026-11-26",
+        "status": "present",
+        "studentName": "أحمد محمد علي (تجريبي)",
+        "lessonId": ""
+      },
+      {
+        "academicYear": "2026/2027",
+        "status": "present",
+        "phase": "arrival",
+        "grade": "الصف الأول الثانوي",
+        "className": "فصل 1/1",
+        "studentCode": "990114003",
+        "date": "2026-11-26",
+        "classId": "cls_demo_sec1_1",
+        "studentName": "سارة محمود حسن (تجريبية)",
+        "lessonId": ""
+      }
+    ],
+    "classId": "cls_demo_sec1_1",
+    "grade": "الصف الأول الثانوي",
+    "serverCreatedAt": {
+      "seconds": 1795664381,
+      "nanoseconds": 502000000
+    },
+    "phase": "arrival",
+    "recordedBy": "أ. محمود عبد الرحمن سالم",
+    "schoolId": "zewail-school",
+    "className": "فصل 1/1",
+    "date": "2026-11-26"
+  },
+  {
+    "_id": "att_lesson_2026-11-26_lesson_1_cls_demo_sec1_1",
+    "className": "فصل 1/1",
+    "schoolId": "zewail-school",
+    "academicYear": "2026/2027",
+    "phase": "lesson",
+    "serverCreatedAt": {
+      "seconds": 1795664413,
+      "nanoseconds": 164000000
+    },
+    "date": "2026-11-26",
+    "lessonId": "1",
+    "timestamp": "2026-11-26T03:40:11.876Z",
+    "recordedBy": "أ. إبراهيم فؤاد القاضي",
+    "records": [
+      {
+        "lessonId": "1",
+        "status": "absent_unexcused",
+        "classStatus": "absent_unexcused",
+        "className": "فصل 1/1",
+        "academicYear": "2026/2027",
+        "phase": "lesson",
+        "date": "2026-11-26",
+        "classId": "cls_demo_sec1_1",
+        "escapeReview": "rejected",
+        "studentCode": "2026101",
+        "reviewedByRole": "student_affairs",
+        "grade": "الصف الأول الثانوي",
+        "studentName": "يوسف أحمد المنشاوي",
+        "reviewedBy": "أ. محمود عبد الرحمن سالم",
+        "reviewedAt": "2026-11-26T03:40:54.514Z",
+        "arrivalStatus": "present",
+        "reviewNote": ""
+      },
+      {
+        "date": "2026-11-26",
+        "status": "present",
+        "academicYear": "2026/2027",
+        "studentName": "أحمد محمد علي (تجريبي)",
+        "lessonId": "1",
+        "classId": "cls_demo_sec1_1",
+        "studentCode": "990114002",
+        "grade": "الصف الأول الثانوي",
+        "escapeReview": "",
+        "arrivalStatus": "present",
+        "phase": "lesson",
+        "className": "فصل 1/1"
+      },
+      {
+        "escapeReview": "",
+        "phase": "lesson",
+        "studentCode": "990114003",
+        "classId": "cls_demo_sec1_1",
+        "status": "present",
+        "grade": "الصف الأول الثانوي",
+        "className": "فصل 1/1",
+        "lessonId": "1",
+        "arrivalStatus": "present",
+        "date": "2026-11-26",
+        "studentName": "سارة محمود حسن (تجريبية)",
+        "academicYear": "2026/2027"
+      }
+    ],
+    "classId": "cls_demo_sec1_1",
+    "id": "att_lesson_2026-11-26_lesson_1_cls_demo_sec1_1",
+    "revisions": [],
+    "updatedAt": {
+      "seconds": 1795664455,
+      "nanoseconds": 890000000
+    },
+    "grade": "الصف الأول الثانوي",
+    "editedBy": "أ. إبراهيم فؤاد القاضي"
+  },
+  {
+    "_id": "demo_att_2026-11-13",
+    "academicYear": "2026/2027",
+    "recordedBy": "أ. إبراهيم فؤاد القاضي",
+    "classId": "cls_demo_sec1_1",
+    "lessonId": "",
+    "demoData": true,
+    "grade": "الصف الأول الثانوي",
+    "records": [
+      {
+        "phase": "arrival",
+        "classId": "cls_demo_sec1_1",
+        "status": "present",
+        "studentCode": "2026101",
+        "grade": "الصف الأول الثانوي",
+        "studentName": "يوسف أحمد المنشاوي",
+        "academicYear": "2026/2027",
+        "lessonId": "",
+        "className": "فصل 1/1",
+        "date": "2026-11-13"
+      },
+      {
+        "academicYear": "2026/2027",
+        "studentName": "أحمد محمد علي (تجريبي)",
+        "grade": "الصف الأول الثانوي",
+        "phase": "arrival",
+        "date": "2026-11-13",
+        "classId": "cls_demo_sec1_1",
+        "status": "present",
+        "className": "فصل 1/1",
+        "lessonId": "",
+        "studentCode": "990114002"
+      },
+      {
+        "classId": "cls_demo_sec1_1",
+        "studentName": "سارة محمود حسن (تجريبية)",
+        "date": "2026-11-13",
+        "status": "present",
+        "academicYear": "2026/2027",
+        "grade": "الصف الأول الثانوي",
+        "className": "فصل 1/1",
+        "studentCode": "990114003",
+        "phase": "arrival",
+        "lessonId": ""
+      }
+    ],
+    "recordedByRole": "student_affairs",
+    "phase": "arrival",
+    "id": "demo_att_2026-11-13",
+    "date": "2026-11-13",
+    "schoolId": "zewail-school",
+    "className": "فصل 1/1"
+  },
+  {
+    "_id": "demo_att_2026-11-14",
+    "lessonId": "",
+    "academicYear": "2026/2027",
+    "demoData": true,
+    "grade": "الصف الأول الثانوي",
+    "date": "2026-11-14",
+    "id": "demo_att_2026-11-14",
+    "classId": "cls_demo_sec1_1",
+    "recordedBy": "أ. إبراهيم فؤاد القاضي",
+    "records": [
+      {
+        "classId": "cls_demo_sec1_1",
+        "studentCode": "2026101",
+        "academicYear": "2026/2027",
+        "lessonId": "",
+        "className": "فصل 1/1",
+        "phase": "arrival",
+        "studentName": "يوسف أحمد المنشاوي",
+        "date": "2026-11-14",
+        "grade": "الصف الأول الثانوي",
+        "status": "present"
+      },
+      {
+        "date": "2026-11-14",
+        "status": "present",
+        "academicYear": "2026/2027",
+        "studentName": "أحمد محمد علي (تجريبي)",
+        "grade": "الصف الأول الثانوي",
+        "classId": "cls_demo_sec1_1",
+        "lessonId": "",
+        "studentCode": "990114002",
+        "phase": "arrival",
+        "className": "فصل 1/1"
+      },
+      {
+        "phase": "arrival",
+        "studentCode": "990114003",
+        "classId": "cls_demo_sec1_1",
+        "status": "late",
+        "grade": "الصف الأول الثانوي",
+        "className": "فصل 1/1",
+        "lessonId": "",
+        "date": "2026-11-14",
+        "academicYear": "2026/2027",
+        "studentName": "سارة محمود حسن (تجريبية)"
+      }
+    ],
+    "className": "فصل 1/1",
+    "phase": "arrival",
+    "schoolId": "zewail-school",
+    "recordedByRole": "student_affairs"
+  },
+  {
+    "_id": "demo_att_2026-11-14_lesson_1",
+    "recordedByRole": "teacher",
+    "recordedBy": "أ. إبراهيم فؤاد القاضي",
+    "phase": "lesson",
+    "lessonId": "1",
+    "demoData": true,
+    "className": "فصل 1/1",
+    "updatedAt": {
+      "seconds": 1795664329,
+      "nanoseconds": 468000000
+    },
+    "classId": "cls_demo_sec1_1",
+    "grade": "الصف الأول الثانوي",
+    "records": [
+      {
+        "phase": "lesson",
+        "studentName": "يوسف أحمد المنشاوي",
+        "classId": "cls_demo_sec1_1",
+        "grade": "الصف الأول الثانوي",
+        "academicYear": "2026/2027",
+        "lessonId": "1",
+        "status": "present",
+        "date": "2026-11-14",
+        "className": "فصل 1/1",
+        "studentCode": "2026101"
+      },
+      {
+        "academicYear": "2026/2027",
+        "date": "2026-11-14",
+        "reviewedAt": "2026-11-26T03:38:48.175Z",
+        "reviewedBy": "أ. محمود عبد الرحمن سالم",
+        "studentCode": "990114002",
+        "reviewNote": "",
+        "escapeReview": "rejected",
+        "className": "فصل 1/1",
+        "lessonId": "1",
+        "phase": "lesson",
+        "studentName": "أحمد محمد علي (تجريبي)",
+        "classId": "cls_demo_sec1_1",
+        "status": "absent_unexcused",
+        "grade": "الصف الأول الثانوي",
+        "reviewedByRole": "student_affairs"
+      },
+      {
+        "phase": "lesson",
+        "studentName": "سارة محمود حسن (تجريبية)",
+        "lessonId": "1",
+        "classId": "cls_demo_sec1_1",
+        "grade": "الصف الأول الثانوي",
+        "className": "فصل 1/1",
+        "academicYear": "2026/2027",
+        "status": "present",
+        "date": "2026-11-14",
+        "studentCode": "990114003"
+      }
+    ],
+    "date": "2026-11-14",
+    "id": "demo_att_2026-11-14_lesson_1",
+    "schoolId": "zewail-school",
+    "academicYear": "2026/2027"
+  },
+  {
+    "_id": "demo_att_2026-11-14_lesson_2",
+    "lessonId": "2",
+    "academicYear": "2026/2027",
+    "demoData": true,
+    "grade": "الصف الأول الثانوي",
+    "date": "2026-11-14",
+    "id": "demo_att_2026-11-14_lesson_2",
+    "classId": "cls_demo_sec1_1",
+    "recordedBy": "أ. إبراهيم فؤاد القاضي",
+    "records": [
+      {
+        "studentName": "يوسف أحمد المنشاوي",
+        "academicYear": "2026/2027",
+        "lessonId": "2",
+        "phase": "lesson",
+        "classId": "cls_demo_sec1_1",
+        "studentCode": "2026101",
+        "date": "2026-11-14",
+        "grade": "الصف الأول الثانوي",
+        "className": "فصل 1/1",
+        "status": "present"
+      },
+      {
+        "studentCode": "990114002",
+        "status": "present",
+        "classId": "cls_demo_sec1_1",
+        "phase": "lesson",
+        "lessonId": "2",
+        "studentName": "أحمد محمد علي (تجريبي)",
+        "academicYear": "2026/2027",
+        "date": "2026-11-14",
+        "className": "فصل 1/1",
+        "grade": "الصف الأول الثانوي"
+      },
+      {
+        "academicYear": "2026/2027",
+        "grade": "الصف الأول الثانوي",
+        "date": "2026-11-14",
+        "status": "late",
+        "classId": "cls_demo_sec1_1",
+        "phase": "lesson",
+        "studentCode": "990114003",
+        "studentName": "سارة محمود حسن (تجريبية)",
+        "lessonId": "2",
+        "className": "فصل 1/1"
+      }
+    ],
+    "className": "فصل 1/1",
+    "phase": "lesson",
+    "schoolId": "zewail-school",
+    "recordedByRole": "teacher"
+  },
+  {
+    "_id": "demo_att_2026102_2026-11-13",
+    "grade": "الصف الأول الثانوي",
+    "date": "2026-11-13",
+    "id": "demo_att_2026102_2026-11-13",
+    "academicYear": "2026/2027",
+    "className": "فصل 1/2",
+    "phase": "arrival",
+    "demoData": true,
+    "records": [
+      {
+        "status": "late",
+        "className": "فصل 1/2",
+        "grade": "الصف الأول الثانوي",
+        "studentCode": "2026102",
+        "date": "2026-11-13",
+        "studentName": "مريم أحمد المنشاوي",
+        "phase": "arrival",
+        "classId": "cls_demo_sec1_2"
+      }
+    ],
+    "schoolId": "zewail-school",
+    "recordedBy": "أ. إبراهيم فؤاد القاضي",
+    "classId": "cls_demo_sec1_2"
+  },
+  {
+    "_id": "demo_att_2026102_2026-11-14",
+    "grade": "الصف الأول الثانوي",
+    "date": "2026-11-14",
+    "academicYear": "2026/2027",
+    "phase": "arrival",
+    "records": [
+      {
+        "studentCode": "2026102",
+        "grade": "الصف الأول الثانوي",
+        "phase": "arrival",
+        "date": "2026-11-14",
+        "status": "present",
+        "className": "فصل 1/2",
+        "studentName": "مريم أحمد المنشاوي",
+        "classId": "cls_demo_sec1_2"
+      }
+    ],
+    "schoolId": "zewail-school",
+    "demoData": true,
+    "className": "فصل 1/2",
+    "id": "demo_att_2026102_2026-11-14",
+    "recordedBy": "أ. إبراهيم فؤاد القاضي",
+    "classId": "cls_demo_sec1_2"
+  }
+]

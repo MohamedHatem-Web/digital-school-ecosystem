@@ -1,0 +1,109 @@
+[
+  {
+    "_id": "cls_1794614277901",
+    "room": "قاعة اختبار مؤقتة",
+    "id": "cls_1794614277901",
+    "serverCreatedAt": "2026-11-13T23:57:57.453Z",
+    "createdAt": "2026-11-13T23:57:57.901Z",
+    "schoolId": "zewail-school",
+    "grade": "الصف الأول الثانوي",
+    "name": "الصف الأول الثانوي — فصل اختبار QA 2026-11-14"
+  },
+  {
+    "_id": "cls_1796506134250",
+    "createdAt": "2026-12-05T21:28:54.250Z",
+    "schoolId": "zewail-school",
+    "id": "cls_1796506134250",
+    "serverCreatedAt": {
+      "seconds": 1796506134,
+      "nanoseconds": 910000000
+    },
+    "room": "قاعة TEST سيند",
+    "name": "فصل اختبار سيند TEST 2026-12-05",
+    "grade": "الصف الأول الثانوي"
+  },
+  {
+    "_id": "cls_demo_sec1_1",
+    "teacherName": "أ. إبراهيم فؤاد القاضي",
+    "teacherUid": "l8sD3Qm3Lqc47eoxnnZm4mU1IpD3",
+    "schedule": [
+      {
+        "lessons": [
+          "اللغة العربية",
+          "الرياضيات",
+          "اللغة الإنجليزية",
+          "الفيزياء",
+          "الكيمياء"
+        ],
+        "day": "الأحد"
+      },
+      {
+        "day": "الإثنين",
+        "lessons": [
+          "اللغة الإنجليزية",
+          "اللغة العربية",
+          "الأحياء",
+          "الرياضيات",
+          "تكنولوجيا المعلومات"
+        ]
+      },
+      {
+        "day": "الثلاثاء",
+        "lessons": [
+          "الرياضيات",
+          "الفيزياء",
+          "اللغة العربية",
+          "اللغة الإنجليزية",
+          "الكيمياء"
+        ]
+      },
+      {
+        "day": "الأربعاء",
+        "lessons": [
+          "الكيمياء",
+          "اللغة الإنجليزية",
+          "الرياضيات",
+          "الأحياء",
+          "اللغة العربية"
+        ]
+      },
+      {
+        "lessons": [
+          "اللغة العربية",
+          "تكنولوجيا المعلومات",
+          "الفيزياء",
+          "الرياضيات",
+          "اللغة الإنجليزية"
+        ],
+        "day": "الخميس"
+      }
+    ],
+    "subjectId": "sub_demo_arabic",
+    "schoolId": "zewail-school",
+    "status": "active",
+    "academicYear": "2026/2027",
+    "room": "قاعة 101",
+    "name": "الصف الأول الثانوي — فصل 1/1",
+    "demoData": true,
+    "subject": "اللغة العربية",
+    "id": "cls_demo_sec1_1",
+    "teacherEmail": "teacher@dse.edu.eg",
+    "grade": "الصف الأول الثانوي"
+  },
+  {
+    "_id": "cls_demo_sec1_2",
+    "status": "active",
+    "grade": "الصف الأول الثانوي",
+    "teacherEmail": "",
+    "teacherName": "",
+    "room": "قاعة 102",
+    "subject": "اللغة الإنجليزية",
+    "schoolId": "zewail-school",
+    "name": "الصف الأول الثانوي — فصل 1/2",
+    "academicYear": "2026/2027",
+    "demoData": true,
+    "subjectId": "sub_demo_arabic",
+    "teacherUid": "",
+    "id": "cls_demo_sec1_2"
+  }
+]

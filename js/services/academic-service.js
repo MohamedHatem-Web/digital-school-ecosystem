@@ -9,6 +9,7 @@ import {
   doc,
   getDocs,
   setDoc,
+  deleteDoc,
   serverTimestamp,
 } from '../firebase.js';
 import { DEFAULT_SCHOOL_ID } from './school-service.js';
@@ -103,6 +104,78 @@ export async function createSchoolClass({ name, grade, room }, schoolId = DEFAUL
   });
 
   return classData;
+}
+
+/**
+ * Update an existing class / section
+ */
+export async function updateSchoolClass(classId, { name, grade, room }, schoolId = DEFAULT_SCHOOL_ID) {
+  const cleanId = String(classId || '').trim();
+  const cleanName = String(name || '').trim();
+  if (!cleanId) throw new Error('معرف الفصل غير صالح.');
+  if (!cleanName) throw new Error('يرجى تحديد مسمى الفصل.');
+
+  const updates = {
+    id: cleanId,
+    name: cleanName,
+    grade: grade || 'الصف الأول الثانوي',
+    room: room || 'قاعة دراسية',
+    schoolId,
+    updatedAt: new Date().toISOString(),
+  };
+
+  try {
+    const docRef = doc(db, 'schools', schoolId, 'classes', cleanId);
+    await setDoc(docRef, { ...updates, serverUpdatedAt: serverTimestamp() }, { merge: true });
+  } catch (e) {
+    console.warn('Firestore updateSchoolClass notice:', e);
+    throw new Error(`تعذر تعديل الفصل على خادم المدرسة: ${e.message || 'تحقق من الصلاحيات.'}`);
+  }
+
+  const existing = await getSchoolClasses(schoolId);
+  const updated = existing.map((item) => item.id === cleanId ? { ...item, ...updates } : item);
+  localStorage.setItem(`${CACHE_CLASSES_KEY}${schoolId}`, JSON.stringify(updated));
+
+  await recordAuditEvent({
+    action: 'تعديل بيانات فصل دراسي',
+    target: cleanName,
+    details: `المرحلة: ${updates.grade}`,
+    operatorRole: 'director',
+    schoolId,
+  });
+
+  return updates;
+}
+
+/**
+ * Delete a class / section
+ */
+export async function deleteSchoolClass(classId, schoolId = DEFAULT_SCHOOL_ID) {
+  const cleanId = String(classId || '').trim();
+  if (!cleanId) throw new Error('معرف الفصل غير صالح.');
+
+  const existing = await getSchoolClasses(schoolId);
+  const target = existing.find((item) => item.id === cleanId);
+
+  try {
+    await deleteDoc(doc(db, 'schools', schoolId, 'classes', cleanId));
+  } catch (e) {
+    console.warn('Firestore deleteSchoolClass notice:', e);
+    throw new Error(`تعذر حذف الفصل من خادم المدرسة: ${e.message || 'تحقق من الصلاحيات.'}`);
+  }
+
+  const updated = existing.filter((item) => item.id !== cleanId);
+  localStorage.setItem(`${CACHE_CLASSES_KEY}${schoolId}`, JSON.stringify(updated));
+
+  await recordAuditEvent({
+    action: 'حذف فصل دراسي',
+    target: target?.name || cleanId,
+    details: `تم حذف الفصل (${cleanId})`,
+    operatorRole: 'director',
+    schoolId,
+  });
+
+  return true;
 }
 
 /**

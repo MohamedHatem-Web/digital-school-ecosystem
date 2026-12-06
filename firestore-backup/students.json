@@ -1,0 +1,241 @@
+[
+  {
+    "_id": "stu_2026101",
+    "code": "2026101",
+    "status": "enrolled",
+    "nationalId": "30801010102345",
+    "parentInfo": {
+      "parentName": "أ. أحمد المنشاوي",
+      "parentEmail": "parent@dse.edu.eg",
+      "parentNationalId": "27508150101234",
+      "parentPhone": "01098765432",
+      "parentUid": "zyr1wTRMTCPTRIVC1JW2CDV2y7C3",
+      "verifiedAt": "2026-09-20"
+    },
+    "grade": "الصف الأول الثانوي — فصل 1/1",
+    "name": "يوسف أحمد المنشاوي",
+    "id": "stu_2026101",
+    "email": "student@dse.edu.eg",
+    "registeredDate": "2026-09-20",
+    "familyId": "fam_zyr1wTRMTCPTRIVC1JW2CDV2y7C3",
+    "notes": "طالب متفوق مقيد رسمياً بالصف الأول الثانوي",
+    "gradeName": "الصف الأول الثانوي",
+    "docs": [
+      {
+        "title": "شهادة الميلاد المميكنة (PDF)",
+        "url": "#",
+        "date": "2026-09-21"
+      },
+      {
+        "date": "2026-10-15",
+        "title": "إقرار استلام التابلت المدرسي والتأمين",
+        "url": "#"
+      }
+    ],
+    "className": "فصل 1/1",
+    "authUid": "FiIVLqF9PyVWHUsCxyxjUk6W6R63",
+    "schoolId": "zewail-school",
+    "linkedParentUid": "zyr1wTRMTCPTRIVC1JW2CDV2y7C3",
+    "classId": "cls_demo_sec1_1",
+    "createdAt": "2026-11-12T19:55:16.441Z",
+    "siblingCodes": [
+      "2026102"
+    ]
+  },
+  {
+    "_id": "stu_2026102",
+    "id": "stu_2026102",
+    "status": "enrolled",
+    "docs": [
+      {
+        "title": "شهادة الميلاد المميكنة (PDF)",
+        "url": "#",
+        "date": "2026-09-22"
+      }
+    ],
+    "gradeName": "الصف الأول الثانوي",
+    "code": "2026102",
+    "name": "مريم أحمد المنشاوي",
+    "schoolId": "zewail-school",
+    "siblingCodes": [
+      "2026101"
+    ],
+    "grade": "الصف الأول الثانوي — فصل 1/2",
+    "linkedParentUid": "zyr1wTRMTCPTRIVC1JW2CDV2y7C3",
+    "familyId": "fam_zyr1wTRMTCPTRIVC1JW2CDV2y7C3",
+    "className": "فصل 1/2",
+    "notes": "طالبة متفوقة وملف القيد معتمد ومكتمل المستندات",
+    "nationalId": "30805120104567",
+    "parentInfo": {
+      "parentEmail": "parent@dse.edu.eg",
+      "parentNationalId": "27508150101234",
+      "verifiedAt": "2026-09-22",
+      "parentUid": "zyr1wTRMTCPTRIVC1JW2CDV2y7C3",
+      "parentPhone": "01098765432",
+      "parentName": "أ. أحمد المنشاوي"
+    },
+    "registeredDate": "2026-09-22",
+    "classId": "cls_demo_sec1_2",
+    "createdAt": "2026-11-12T19:55:16.520Z",
+    "email": "mariam@dse.edu.eg"
+  },
+  {
+    "_id": "stu_2026103",
+    "grade": "الصف الأول الثانوي — فصل 1/1",
+    "docs": [],
+    "code": "2026103",
+    "notes": "تم فحص الرقم القومي واعتماد استمارة القيد",
+    "schoolId": "zewail-school",
+    "email": "2026103@dse.edu.eg",
+    "name": "زياد محمود عبد الرحمن",
+    "familyId": "fam_2026103",
+    "status": "enrolled",
+    "parentInfo": {
+      "verifiedAt": "2026-09-25",
+      "parentEmail": "affairs@dse.edu.eg",
+      "parentPhone": "01234567890",
+      "parentNationalId": "27609200105432",
+      "parentName": "أ. محمود عبد الرحمن سالم"
+    },
+    "registeredDate": "2026-09-25",
+    "nationalId": "30811040108901",
+    "createdAt": "2026-11-12T19:55:16.618Z",
+    "siblingCodes": [],
+    "id": "stu_2026103"
+  },
+  {
+    "_id": "stu_990114001",
+    "linkedParentUid": "zyr1wTRMTCPTRIVC1JW2CDV2y7C3",
+    "schoolId": "zewail-school",
+    "tuitionStatus": "unrecorded",
+    "docs": [],
+    "parentInfo": {
+      "parentPhone": "01000000999",
+      "parentUid": "zyr1wTRMTCPTRIVC1JW2CDV2y7C3",
+      "parentJob": "",
+      "parentAddress": "",
+      "parentRelation": "أب",
+      "parentEmail": "parent@dse.edu.eg",
+      "parentNationalId": "",
+      "parentName": "أ. أحمد المنشاوي"
+    },
+    "nationalId": "31001011234567",
+    "address": "القاهرة الجديدة",
+    "name": "طالب اختبار كوبيلوت 14-11-2026",
+    "registeredDate": "2026-11-13",
+    "birthDate": "2010-01-01",
+    "previousSchool": "",
+    "transferDestinationSchool": "",
+    "code": "990114001",
+    "siblingCodes": [],
+    "tuitionReceiptNumber": "",
+    "familyId": "fam_zyr1wTRMTCPTRIVC1JW2CDV2y7C3",
+    "transferDate": "",
+    "nationality": "مصري",
+    "tuitionAmount": "",
+    "grade": "الصف الأول الثانوي — فصل اختبار QA 2026-11-14",
+    "createdAt": {
+      "nanoseconds": 721000000,
+      "seconds": 1794614345
+    },
+    "admissionType": "new",
+    "academicYear": "2026/2027",
+    "secondLanguage": "فرنساوي",
+    "gender": "أنثى",
+    "notes": "",
+    "email": "990114001@cairo7.moe.edu.eg",
+    "id": "stu_990114001",
+    "status": "enrolled",
+    "ageOct1": "16 سنة و 9 شهر و 0 يوم",
+    "accountStatus": "pending_activation",
+    "updatedAt": "2026-11-14T00:03:09.751Z",
+    "religion": "مسلم",
+    "studentPhone": ""
+  },
+  {
+    "_id": "stu_990114002",
+    "grade": "الصف الأول الثانوي — فصل 1/1",
+    "academicYear": "2026/2027",
+    "classId": "cls_demo_sec1_1",
+    "parentInfo": {
+      "parentName": "ولي أمر تجريبي",
+      "parentUid": "",
+      "parentEmail": "demo.parent@example.test"
+    },
+    "demoData": true,
+    "code": "990114002",
+    "id": "stu_990114002",
+    "email": "demo.student.2@example.test",
+    "name": "أحمد محمد علي (تجريبي)",
+    "gradeName": "الصف الأول الثانوي",
+    "status": "enrolled",
+    "className": "فصل 1/1",
+    "schoolId": "zewail-school"
+  },
+  {
+    "_id": "stu_990114003",
+    "email": "demo.student.3@example.test",
+    "status": "enrolled",
+    "gradeName": "الصف الأول الثانوي",
+    "demoData": true,
+    "id": "stu_990114003",
+    "grade": "الصف الأول الثانوي — فصل 1/1",
+    "classId": "cls_demo_sec1_1",
+    "name": "سارة محمود حسن (تجريبية)",
+    "schoolId": "zewail-school",
+    "academicYear": "2026/2027",
+    "parentInfo": {
+      "parentEmail": "demo.parent@example.test",
+      "parentName": "ولي أمر تجريبي",
+      "parentUid": ""
+    },
+    "code": "990114003",
+    "className": "فصل 1/1"
+  },
+  {
+    "_id": "stu_990999001",
+    "tuitionAmount": 0,
+    "email": "990999001@cairo7.moe.edu.eg",
+    "name": "طالب اختبار سيند TEST 2026-12-05",
+    "code": "990999001",
+    "admissionType": "new",
+    "status": "enrolled",
+    "registeredDate": "2026-12-05",
+    "previousSchool": "",
+    "notes": "",
+    "createdAt": {
+      "seconds": 1796506240,
+      "nanoseconds": 191000000
+    },
+    "ageOct1": "16",
+    "docs": [],
+    "academicYear": "2026/2027",
+    "parentInfo": {
+      "parentName": "ولي أمر اختبار سيند TEST",
+      "parentEmail": "testparent@example.com",
+      "parentJob": "",
+      "parentRelation": "أب",
+      "parentAddress": "",
+      "parentPhone": "01000000000",
+      "parentNationalId": ""
+    },
+    "grade": "الصف الأول الثانوي — فصل 1/1",
+    "nationalId": "31001019999999",
+    "religion": "مسلم",
+    "studentPhone": "",
+    "accountStatus": "pending_activation",
+    "nationality": "مصري",
+    "tuitionReceiptNumber": "",
+    "gender": "ذكر",
+    "address": "عنوان اختبار سيند TEST",
+    "schoolId": "zewail-school",
+    "tuitionStatus": "unrecorded",
+    "id": "stu_990999001",
+    "transferDate": "",
+    "birthDate": "2010-01-01",
+    "siblingCodes": [],
+    "transferDestinationSchool": "",
+    "familyId": "fam_990999001",
+    "secondLanguage": "فرنساوي"
+  }
+]

@@ -302,6 +302,8 @@
     import { getCurrentUser } from '../js/auth.js';
     import { DEFAULT_SCHOOL_ID, getSchoolProfile } from '../js/services/school-service.js';
     import { getStudents } from '../js/services/student-service.js';
+    import { getSchoolClasses } from '../js/services/academic-service.js';
+    import { getTabletDevicesForStudent } from '../js/services/tablet-service.js';
     import { getCairoDateKey, getSchoolDismissals, subscribeToSchoolDismissals, subscribeToParentNotifications } from '../js/services/notification-service.js';
     import { getStudentGrades } from '../js/services/grade-service.js';
     import { getStudentAttendanceHistory } from '../js/services/attendance-service.js';
@@ -656,34 +658,78 @@
                 ${[1,2,3].map(() => `<div style="padding: var(--space-4); background: var(--bg-surface-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);"><div class="skeleton-line" style="height:14px;width:40%;margin-bottom:8px"></div><div class="skeleton-line" style="height:20px;width:60%"></div></div>`).join('')}
               </div>`;
 
-            const [grades, attendanceHistory] = await Promise.all([
+            const [grades, attendanceHistory, schoolClasses, childDevices] = await Promise.all([
               getStudentGrades(child.code, schoolId),
               getStudentAttendanceHistory(child.code, schoolId),
+              getSchoolClasses(schoolId).catch(() => []),
+              getTabletDevicesForStudent(child.code, schoolId).catch(() => []),
             ]);
+            const classNameMap = new Map((schoolClasses || []).map((c) => [c.id, c.name || c.grade || c.id]));
+            const deliveredDevice = (childDevices || []).find((d) => d.status === 'delivered') || (childDevices || [])[0] || null;
+            const tabletStatusText = deliveredDevice
+              ? (deliveredDevice.status === 'delivered' ? `مُسلَّم للطالب (IMEI: ${deliveredDevice.imei || '—'})` : deliveredDevice.status === 'maintenance' ? 'في الصيانة' : 'بالمخزن')
+              : 'غير مُسلَّم بعد';
+            const validGrades = grades.filter((g) => Number(g.maxScore) > 0);
+            const totalScore = validGrades.reduce((sum, g) => sum + (Number(g.score) || 0), 0);
+            const totalMax = validGrades.reduce((sum, g) => sum + (Number(g.maxScore) || 0), 0);
+            const overallPct = totalMax > 0 ? Math.round((totalScore / totalMax) * 1000) / 10 : 0;
+            const overallRating = overallPct >= 85
+              ? 'ممتاز'
+              : overallPct >= 75
+                ? 'جيد جدًا'
+                : overallPct >= 65
+                  ? 'جيد'
+                  : overallPct >= 50
+                    ? 'مقبول'
+                    : 'يحتاج متابعة';
             const dailyAttendance = attendanceHistory.filter((record) => record.phase === 'arrival');
+            const lessonAttendance = attendanceHistory.filter((record) => record.phase === 'lesson');
             const escapedDays = new Set(attendanceHistory.filter((record) => record.status === 'escaped').map((record) => record.date)).size;
             const absentCount = dailyAttendance.filter((record) => ['absent', 'absent_unexcused', 'absent_excused'].includes(record.status)).length;
+            const lessonAbsentCount = lessonAttendance.filter((record) => ['absent', 'absent_unexcused', 'absent_excused'].includes(record.status)).length;
 
             weeklyContainer.innerHTML = `
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-4);">
                 <div style="padding: var(--space-4); background: var(--bg-surface-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);">
                   <div style="font-size: var(--text-xs); color: var(--text-muted); margin-bottom: var(--space-1);">📋 الطالب:</div>
-                  <div style="font-size: var(--text-base); font-weight: 800; color: var(--color-primary-950);">${child.name}</div>
-                  <small style="color: var(--text-muted);">المرحلة: ${child.grade || 'غير محدد'}</small>
+                  <div style="font-size: var(--text-base); font-weight: 800; color: var(--color-primary-950);">${escapeHtml(child.name)}</div>
+                  <small style="color: var(--text-muted);">المرحلة: ${escapeHtml(child.grade || 'غير محدد')}</small>
                 </div>
                 <div style="padding: var(--space-4); background: var(--bg-surface-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);">
                   <div style="font-size: var(--text-xs); color: var(--text-muted); margin-bottom: var(--space-1);">📝 المتوسط العام للتقييمات:</div>
                   <div style="font-size: var(--text-xl); font-weight: 800; color: var(--color-primary-950);">
-                    ${grades.length > 0 ? `${grades[0].score} / ${grades[0].maxScore}` : 'لا توجد درجات'}
+                    ${validGrades.length > 0 ? `${overallPct}% (${totalScore} / ${totalMax})` : 'لا توجد درجات'}
                   </div>
-                  <small style="color: var(--text-muted);">${grades.length > 0 ? 'تقدير: ممتاز' : 'لم تُرصد درجات بعد'}</small>
+                  <small style="color: var(--text-muted);">${validGrades.length > 0 ? `تقدير: ${overallRating} · ${validGrades.length} تقييمات` : 'لم تُرصد درجات بعد'}</small>
                 </div>
                 <div style="padding: var(--space-4); background: var(--bg-surface-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);">
                   <div style="font-size: var(--text-xs); color: var(--text-muted); margin-bottom: var(--space-1);">📋 الحضور والغياب:</div>
-                  <div style="font-size: var(--text-base); font-weight: 700; color: var(--color-primary-800);">${dailyAttendance.length} أيام بوابة · ${absentCount} غياب</div>
+                  <div style="font-size: var(--text-base); font-weight: 700; color: var(--color-primary-800);">${dailyAttendance.length} أيام بوابة · ${absentCount} غياب يومي · ${lessonAbsentCount} غياب حصص</div>
                   <small style="color:var(--color-danger-text);">${escapedDays} أيام هروب مؤكدة</small>
                 </div>
+                <div style="padding: var(--space-4); background: var(--bg-surface-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);">
+                  <div style="font-size: var(--text-xs); color: var(--text-muted); margin-bottom: var(--space-1);">📱 حالة التابلت المدرسي:</div>
+                  <div style="font-size: var(--text-sm); font-weight: 700; color: var(--color-primary-950);">${escapeHtml(tabletStatusText)}</div>
+                  <small style="color: var(--text-muted);">${deliveredDevice?.model ? escapeHtml(deliveredDevice.model) : 'تابلت الوزارة'}</small>
+                </div>
               </div>
+              ${grades.length > 0 ? `
+              <div class="table-wrap" style="border:none;margin-bottom:var(--space-4);">
+                <table class="data-table">
+                  <thead><tr><th>المادة</th><th>التقييم</th><th>الدرجة</th><th>التاريخ</th><th>ملاحظات المعلم</th></tr></thead>
+                  <tbody>
+                    ${grades.map((g) => `
+                      <tr>
+                        <td><strong>${escapeHtml(g.subject || 'عام')}</strong></td>
+                        <td>${escapeHtml(g.assessmentTitle || 'تقييم')}</td>
+                        <td><strong>${escapeHtml(g.score)} / ${escapeHtml(g.maxScore)}</strong></td>
+                        <td>${escapeHtml(g.recordedDate || '—')}</td>
+                        <td style="font-size:var(--text-xs);color:var(--text-secondary);">${escapeHtml(g.feedback || '—')}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>` : ''}
               <div class="table-wrap" style="border:none;">
                 <table class="data-table"><thead><tr><th>التاريخ</th><th>الفصل</th><th>مرحلة الرصد</th><th>الحالة</th></tr></thead>
                   <tbody>${attendanceHistory.length ? attendanceHistory.map((record) => {
@@ -691,7 +737,8 @@
                     const badgeClass = record.escapeReview === 'pending' ? 'badge-warning' : record.status === 'escaped' ? 'badge-danger' : ['absent', 'absent_unexcused', 'absent_excused'].includes(record.status) ? 'badge-warning' : 'badge-success';
                     const statusLabel = record.escapeReview === 'pending' ? 'غياب الحصة قيد المراجعة' : labels[record.status] || 'غير محدد';
                     const attendancePhase = record.phase === 'arrival' ? 'البوابة / شؤون الطلاب' : record.phase === 'lesson' ? `الحصة ${record.lessonId || '1'}` : 'الفصل';
-                    return `<tr><td>${record.date || '—'}</td><td>${record.classId || '—'}</td><td>${attendancePhase}</td><td><span class="badge ${badgeClass}">${statusLabel}</span></td></tr>`;
+                    const resolvedClassName = record.className || classNameMap.get(record.classId) || child.className || record.classId || '—';
+                    return `<tr><td>${escapeHtml(record.date || '—')}</td><td>${escapeHtml(resolvedClassName)}</td><td>${attendancePhase}</td><td><span class="badge ${badgeClass}">${statusLabel}</span></td></tr>`;
                   }).join('') : '<tr><td colspan="4" style="text-align:center;padding:var(--space-4);color:var(--text-muted);">لا توجد سجلات حضور معتمدة مرتبطة بهذا الطالب.</td></tr>'}</tbody>
                 </table>
               </div>

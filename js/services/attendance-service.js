@@ -447,8 +447,16 @@ async function reconcileSavedLessonsWithArrival({ schoolId, classId, date, arriv
 
 export async function getEscapeAttendanceCases(schoolId = DEFAULT_SCHOOL_ID) {
   const cases = [];
+  const currentUser = getCurrentUser();
   try {
-    const snapshot = await getDocs(collection(db, 'schools', schoolId, 'attendance'));
+    const attendanceCol = collection(db, 'schools', schoolId, 'attendance');
+    let snapshot;
+    if (currentUser?.role === 'teacher') {
+      if (!currentUser.classId) return [];
+      snapshot = await getDocs(query(attendanceCol, where('classId', '==', currentUser.classId)));
+    } else {
+      snapshot = await getDocs(attendanceCol);
+    }
     const arrivalOperators = new Map();
     snapshot.forEach((batchDoc) => {
       const batch = batchDoc.data();

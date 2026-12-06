@@ -135,7 +135,7 @@ export async function renderStudentsView(container) {
             <button type="button" class="btn btn-sm" id="stu-close-reg-btn">✕ إغلاق</button>
           </div>
           <div class="panel-body">
-            <form id="stu-new-form">
+            <form id="stu-new-form" novalidate>
               <!-- القسم الأول: بيانات الطالب الأساسية والحكومية -->
               <h4 style="font-size: var(--text-sm); font-weight: 800; color: var(--color-primary-950); margin-bottom: var(--space-3); border-bottom: 1px solid var(--border-light); padding-bottom: 4px;">
                 📋 أولاً: البيانات الشخصية للطالب (حسب شهادة الميلاد والرقم القومي)
@@ -281,8 +281,8 @@ export async function renderStudentsView(container) {
                   <input type="tel" id="new-stu-parent-phone" class="form-control" required placeholder="010XXXXXXXX">
                 </div>
                 <div class="form-group">
-                  <label class="form-label" for="new-stu-parent-email">البريد الإلكتروني لولي الأمر (لتفعيل الحساب)</label>
-                  <input type="email" id="new-stu-parent-email" class="form-control" autocomplete="email" placeholder="يُستخدم لتفعيل حساب ولي الأمر">
+                  <label class="form-label" for="new-stu-parent-email">البريد الإلكتروني لولي الأمر (لتفعيل الحساب) *</label>
+                  <input type="email" id="new-stu-parent-email" class="form-control" required autocomplete="email" placeholder="يُستخدم لتفعيل حساب ولي الأمر">
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="new-stu-parent-job">الوظيفة / جهة العمل</label>
@@ -394,7 +394,7 @@ async function populateStudentClasses(selectedValue = '') {
   gradeSelect.innerHTML = classes.length
     ? '<option value="">اختر صفاً وفصلاً معتمداً</option>' + classes.map((item) => {
       const placement = item.grade && !String(item.name).includes(item.grade) ? `${item.grade} — ${item.name}` : item.name;
-      return `<option value="${placement}">${placement}</option>`;
+      return `<option value="${placement}" data-class-id="${item.id || ''}" data-class-name="${item.name || placement}" data-grade-name="${item.grade || ''}">${placement}</option>`;
     }).join('')
     : '<option value="">لا توجد فصول معتمدة متاحة</option>';
   if (requestedValue) {
@@ -739,16 +739,42 @@ function bindStudentsEvents(container) {
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const requiredChecks = [
+      { id: 'new-stu-name', label: 'الاسم الرباعي للطالب' },
+      { id: 'new-stu-code', label: 'كود الطالب' },
+      { id: 'new-stu-nid', label: 'الرقم القومي للطالب (14 رقم)' },
+      { id: 'new-stu-second-language', label: 'اللغة الأجنبية الثانية' },
+      { id: 'new-stu-grade', label: 'المرحلة والفصل' },
+      { id: 'new-stu-parent-name', label: 'اسم ولي الأمر الرباعي' },
+      { id: 'new-stu-parent-phone', label: 'هاتف ولي الأمر الأساسي' },
+    ];
+    for (const check of requiredChecks) {
+      const el = document.getElementById(check.id);
+      if (el && !String(el.value || '').trim()) {
+        showToast(`يرجى استيفاء حقل: ${check.label}.`, 'error');
+        el.focus();
+        return;
+      }
+    }
+
     const siblingCode = (hasSiblingCheck && hasSiblingCheck.checked) ? siblingSelect.value : null;
     const parentEmail = parentEmailInput ? parentEmailInput.value.trim().toLowerCase() : '';
     if (!editingStudentCode && hasSiblingCheck?.checked && !siblingCode) {
       showToast('اختر الأخ أو الأخت المسجل/ة لربط ملفات الأسرة.', 'error');
+      siblingSelect?.focus();
       return;
     }
     if (!editingStudentCode && !parentEmail) {
       showToast('أدخل بريد ولي الأمر الصحيح قبل قيد الطالب لتفعيل حساب الأسرة.', 'error');
+      parentEmailInput?.focus();
       return;
     }
+
+    const gradeSelectEl = document.getElementById('new-stu-grade');
+    const selectedClassOpt = gradeSelectEl?.options?.[gradeSelectEl.selectedIndex];
+    const selectedClassId = selectedClassOpt?.dataset?.classId || '';
+    const selectedClassName = selectedClassOpt?.dataset?.className || '';
+    const selectedGradeName = selectedClassOpt?.dataset?.gradeName || '';
 
     const studentData = {
       name: document.getElementById('new-stu-name').value.trim(),
@@ -761,7 +787,10 @@ function bindStudentsEvents(container) {
       religion: document.getElementById('new-stu-religion').value,
       secondLanguage: document.getElementById('new-stu-second-language').value,
       nationality: document.getElementById('new-stu-nationality').value.trim(),
-      grade: document.getElementById('new-stu-grade').value,
+      grade: gradeSelectEl.value,
+      classId: selectedClassId,
+      className: selectedClassName,
+      gradeName: selectedGradeName,
       status: document.getElementById('new-stu-status').value,
       admissionType: document.getElementById('new-stu-status').value === 'transferred'
         ? 'transfer_in'

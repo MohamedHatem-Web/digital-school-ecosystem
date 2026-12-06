@@ -1,0 +1,24 @@
+[
+  {
+    "_id": "gp_1796506747939",
+    "studentCode": "990999001",
+    "status": "approved",
+    "reason": "ظرف صحي طارئ بعيادة المدرسة",
+    "destination": "منزل الطالب",
+    "approvedAt": "2026-12-05T21:39:29.352Z",
+    "expectedReturnTime": "",
+    "createdAt": "2026-12-05T21:39:07.939Z",
+    "securityExitTime": null,
+    "companionName": "اختبار سيند TEST",
+    "id": "gp_1796506747939",
+    "schoolId": "zewail-school",
+    "qrToken": "GP-2026-49014C50B11693680CC0D2A78793A32E",
+    "updatedAt": {
+      "seconds": 1796506769,
+      "nanoseconds": 428000000
+    },
+    "securityConfirmedExit": false,
+    "studentName": "طالب اختبار سيند TEST 2026-12-05",
+    "approvedBy": "أ. محمود عبد الرحمن سالم"
+  }
+]

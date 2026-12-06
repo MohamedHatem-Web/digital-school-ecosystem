@@ -1,0 +1,50 @@
+[
+  {
+    "_id": "asm_1796506477303",
+    "serverCreatedAt": {
+      "seconds": 1796506478,
+      "nanoseconds": 167000000
+    },
+    "createdAt": "2026-12-05T21:34:37.303Z",
+    "schoolId": "zewail-school",
+    "deadline": "2026-12-05",
+    "id": "asm_1796506477303",
+    "teacherName": "أ. إبراهيم فؤاد القاضي",
+    "subject": "اختبار سيند",
+    "maxGrade": 20,
+    "title": "تقييم اختبار سيند TEST",
+    "term": "الفصل الدراسي الأول"
+  },
+  {
+    "_id": "demo_assessment_arabic_01",
+    "subjectId": "sub_demo_arabic",
+    "className": "فصل 1/1",
+    "teacherUid": "l8sD3Qm3Lqc47eoxnnZm4mU1IpD3",
+    "schoolId": "zewail-school",
+    "teacherName": "أ. إبراهيم فؤاد القاضي",
+    "createdAt": "2026-11-14T15:36:50.814Z",
+    "id": "demo_assessment_arabic_01",
+    "classId": "cls_demo_sec1_1",
+    "deadline": "2026-11-14",
+    "demoData": true,
+    "maxGrade": 20,
+    "subject": "اللغة العربية",
+    "title": "تقييم اللغة العربية الشهري — قراءة ونصوص وبلاغة",
+    "term": "الفصل الدراسي الأول"
+  },
+  {
+    "_id": "demo_assessment_mariam_01",
+    "schoolId": "zewail-school",
+    "subject": "اللغة الإنجليزية",
+    "demoData": true,
+    "className": "فصل 1/2",
+    "title": "تقييم اللغة الإنجليزية الشهري — القراءة والمفردات",
+    "deadline": "2026-11-14",
+    "classId": "cls_demo_sec1_2",
+    "teacherName": "معلم اللغة الإنجليزية",
+    "id": "demo_assessment_mariam_01",
+    "createdAt": "2026-11-14T15:48:09.776Z",
+    "maxGrade": 20,
+    "term": "الفصل الدراسي الأول"
+  }
+]

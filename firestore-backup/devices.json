@@ -1,0 +1,100 @@
+[
+  {
+    "_id": "dev_354892109876543",
+    "assignedStudentName": "يوسف أحمد المنشاوي",
+    "history": [
+      {
+        "action": "حصر في المخزن المدرسي",
+        "details": "تم الفحص والتسجيل برقم IMEI الفعلي",
+        "timestamp": "2026-10-01"
+      },
+      {
+        "timestamp": "2026-10-15",
+        "action": "تسليم رسمي ومحضر استلام",
+        "details": "تم التسليم للطالب: يوسف أحمد المنشاوي (كود: 2026101) بموجب محضر استلام معتمد"
+      }
+    ],
+    "model": "تابلت مدرسي معتمد (سامسونج T505)",
+    "createdAt": "2026-11-12T20:33:49.851Z",
+    "batchId": "دفعة سبتمبر 2026",
+    "id": "dev_354892109876543",
+    "imei": "354892109876543",
+    "status": "delivered",
+    "deliveredBy": "م. حسام الدين عبد العزيز",
+    "schoolId": "zewail-school",
+    "deliveredDate": "2026-10-15",
+    "assignedStudentCode": "2026101",
+    "registeredAt": "2026-10-01",
+    "serialNumber": "TAB-2026-EGY-0981"
+  },
+  {
+    "_id": "dev_354892109876544",
+    "createdAt": "2026-11-12T20:33:49.912Z",
+    "assignedStudentCode": "2026102",
+    "model": "تابلت مدرسي معتمد (سامسونج T505)",
+    "registeredAt": "2026-10-01",
+    "serialNumber": "TAB-2026-EGY-0982",
+    "status": "delivered",
+    "deliveredDate": "2026-10-18",
+    "imei": "354892109876544",
+    "history": [
+      {
+        "timestamp": "2026-10-01",
+        "action": "حصر في المخزن المدرسي",
+        "details": "تم الفحص والتسجيل برقم IMEI الفعلي"
+      },
+      {
+        "details": "تم التسليم للطالبة: مريم أحمد المنشاوي (كود: 2026102) بموجب محضر استلام معتمد",
+        "action": "تسليم رسمي ومحضر استلام",
+        "timestamp": "2026-10-18"
+      }
+    ],
+    "schoolId": "zewail-school",
+    "id": "dev_354892109876544",
+    "batchId": "دفعة سبتمبر 2026",
+    "deliveredBy": "م. حسام الدين عبد العزيز",
+    "assignedStudentName": "مريم أحمد المنشاوي"
+  },
+  {
+    "_id": "dev_990000000000001",
+    "schoolId": "zewail-school",
+    "history": [
+      {
+        "timestamp": "2026-12-05T21:37:29.450Z",
+        "details": "تم فحص وقيد الجهاز برقم IMEI الفعلي",
+        "action": "حصر في المخزن المدرسي"
+      },
+      {
+        "details": "تم التسليم للطالب: طالب اختبار سيند TEST 2026-12-05 (كود: 990999001) بموجب إقرار الاستلام والتابلت سليم",
+        "action": "تسليم رسمي ومحضر استلام",
+        "timestamp": "2026-12-05T21:37:50.930Z"
+      }
+    ],
+    "repeatDelivery": false,
+    "createdAt": {
+      "seconds": 1796506649,
+      "nanoseconds": 545000000
+    },
+    "assignedStudentCode": "990999001",
+    "imei": "990000000000001",
+    "deliveryRecipient": {
+      "phone": "01000000000",
+      "nationalId": "31001019999999",
+      "name": "ولي أمر اختبار سيند TEST"
+    },
+    "deliveredDate": "2026-12-05",
+    "repeatDeliveryNumber": 1,
+    "deliveredBy": "مسؤول التطوير التكنولوجي",
+    "updatedAt": {
+      "seconds": 1796506671,
+      "nanoseconds": 14000000
+    },
+    "id": "dev_990000000000001",
+    "batchId": "batch_1796506633957",
+    "serialNumber": "",
+    "registeredAt": "2026-12-05T21:37:29.450Z",
+    "status": "delivered",
+    "model": "Samsung Galaxy Tab A9",
+    "assignedStudentName": "طالب اختبار سيند TEST 2026-12-05"
+  }
+]

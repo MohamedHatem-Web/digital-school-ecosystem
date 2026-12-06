@@ -91,7 +91,7 @@ export function getAllowedRecipients(user) {
     return [
       ...CLASS_1_1_STUDENTS,
       ...CLASS_1_1_PARENTS,
-      { id: 'director', role: 'director', name: 'د. طارق محمود المنشاري (مدير عام المدرسة)' },
+      { id: 'director', role: 'director', name: 'د. طارق محمود المنشاوي (مدير عام المدرسة)' },
       { id: 'social_affairs', role: 'social_affairs', name: 'أ. نادية مصطفى الشريف (الأخصائي الاجتماعي)' },
       { id: 'student_affairs', role: 'student_affairs', name: 'أ. محمود عبد الرحمن سالم (شؤون الطلاب)' },
       { id: 'tech_specialist', role: 'tech_specialist', name: 'م. حسام الدين عبد العزيز (التطوير التكنولوجي)' },
@@ -301,5 +301,9 @@ export async function markMessageAsRead(messageId, userId, schoolId = DEFAULT_SC
  */
 export async function getUnreadCount(userId, userRole, schoolId = DEFAULT_SCHOOL_ID, userEmail = '') {
   const inbox = await getMessages({ userId, userEmail, userRole, filter: 'inbox' }, schoolId);
-  return inbox.filter(m => !(m.readBy || []).includes(userId)).length;
+  const normEmail = normalizeString(userEmail);
+  return inbox.filter((m) => {
+    const readers = Array.isArray(m.readBy) ? m.readBy : [];
+    return !readers.some((reader) => reader === userId || (normEmail && normalizeString(reader) === normEmail));
+  }).length;
 }

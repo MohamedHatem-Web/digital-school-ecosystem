@@ -1,0 +1,39 @@
+[
+  {
+    "id": "EFtVXguijbzNQZRF0UfQ",
+    "recipientName": "د. طارق محمود المنشاري (مدير عام المدرسة)",
+    "priority": "high",
+    "senderId": "l8sD3Qm3Lqc47eoxnnZm4mU1IpD3",
+    "formattedDate": "١١‏/١١‏/٢٠٢٦، ٧:٤٧ ص",
+    "recipientRole": "director",
+    "readBy": [
+      "l8sD3Qm3Lqc47eoxnnZm4mU1IpD3",
+      "IdXgFUgdKtS0hTd43xdqHjagoxS2"
+    ],
+    "recipientId": "director",
+    "senderRole": "teacher",
+    "createdAt": "2026-11-11T05:47:53.117Z",
+    "senderEmail": "teacher@dse.edu.eg",
+    "senderName": "أ. إبراهيم فؤاد القاضي",
+    "schoolId": "zewail-school",
+    "subject": "1",
+    "body": "1"
+  },
+  {
+    "id": "eCGTYNii75Gqmd4ocvje",
+    "senderEmail": "director@dse.edu.eg",
+    "createdAt": "2026-12-05T21:33:49.701Z",
+    "priority": "normal",
+    "recipientRole": "director",
+    "subject": "اختبار سيند TEST",
+    "schoolId": "zewail-school",
+    "readBy": [],
+    "senderRole": "director",
+    "senderName": "د. طارق محمود المنشاوي",
+    "senderId": "IdXgFUgdKtS0hTd43xdqHjagoxS2",
+    "recipientName": "د. طارق محمود المنشاوي (مدير عام المدرسة)",
+    "body": "رسالة اختبار من سيند - يمكن حذفها TEST",
+    "recipientId": "director",
+    "formattedDate": "٥‏/١٢‏/٢٠٢٦، ١١:٣٣ م"
+  }
+]

@@ -491,6 +491,9 @@
     function renderTeacherClassFilters(students) {
       if (!classFilterContainer) return;
       const classValues = [...new Set(students.map((student) => String(student.grade || '').trim()).filter(Boolean))];
+      if ((!selectedClassFilter || !classValues.includes(selectedClassFilter)) && classValues.length > 0) {
+        selectedClassFilter = classValues[0];
+      }
       classFilterContainer.replaceChildren();
       if (classValues.length === 0) {
         classFilterContainer.textContent = 'لا توجد فصول مرتبطة بطلاب مقيدين.';
@@ -699,14 +702,22 @@
       });
     }
 
+    let selectedAssessmentId = '';
     async function loadTeacherGradesRoster() {
       if (!gradesRosterContainer) return;
 
+      const previousAsmId = document.getElementById('active-assessment-select')?.value || selectedAssessmentId;
       const [allStudents, assessments, allGrades] = await Promise.all([
         getStudents(schoolId),
         getAssessments(schoolId),
         getStudentGrades(null, schoolId),
       ]);
+
+      const classValues = [...new Set(allStudents.map((student) => String(student.grade || '').trim()).filter(Boolean))];
+      if ((!selectedClassFilter || !classValues.includes(selectedClassFilter)) && classValues.length > 0) {
+        selectedClassFilter = classValues[0];
+        renderTeacherClassFilters(allStudents);
+      }
 
       const students = allStudents.filter(s => {
         if (!selectedClassFilter) return false;
@@ -754,13 +765,22 @@
 
       const asmSelect = document.getElementById('active-assessment-select');
       const tableBody = document.getElementById('grades-table-body');
+      if (asmSelect && previousAsmId && [...asmSelect.options].some((opt) => opt.value === previousAsmId)) {
+        asmSelect.value = previousAsmId;
+      }
 
       function updateGradesTable() {
         const selectedOpt = asmSelect.options[asmSelect.selectedIndex];
         const asmId = asmSelect.value;
+        selectedAssessmentId = asmId;
         const asmTitle = selectedOpt.dataset.title;
         const asmSubject = selectedOpt.dataset.subject;
         const maxScore = Number(selectedOpt.dataset.max) || 20;
+
+        if (students.length === 0) {
+          tableBody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:var(--space-5);color:var(--text-muted);">لا توجد قوائم طلاب مسجلة في هذا الفصل حاليًا.</td></tr>';
+          return;
+        }
 
         tableBody.innerHTML = students.map(s => {
           const studentGrade = allGrades.find(g => g.studentCode === s.code && (g.assessmentId === asmId || g.assessmentTitle === asmTitle));

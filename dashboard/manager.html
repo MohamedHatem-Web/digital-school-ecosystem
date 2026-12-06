@@ -1146,31 +1146,37 @@
         system: 'badge-default',
       };
 
+      const sanitizeAuditText = (value, fallback = '—') => {
+        if (value === undefined || value === null) return fallback;
+        const text = String(value).replace(/\bundefined\b/g, 'غير محدد').trim();
+        return text || fallback;
+      };
+
       tbody.innerHTML = filtered.map((log) => {
-        const initial = (log.operatorName || 'م').trim().charAt(0);
+        const initial = sanitizeAuditText(log.operatorName, 'م').charAt(0);
         const badgeCls = roleBadgeClasses[log.operatorRole] || 'badge-default';
         return `
           <tr>
             <td style="font-size: 11.5px; color: var(--text-muted); font-weight: 600;">
-              ${log.formattedDate || log.timestamp}
+              ${sanitizeAuditText(log.formattedDate || log.timestamp)}
             </td>
             <td>
               <div class="audit-user-cell">
                 <span class="audit-avatar">${initial}</span>
                 <div>
-                  <div style="font-weight: 700; font-size: var(--text-xs); color: var(--text-primary);">${log.operatorName || 'مستخدم المنظومة'}</div>
-                  <span class="badge ${badgeCls}" style="font-size: 10px; padding: 1px 6px;">${log.roleTitleAr || log.operatorRole}</span>
+                  <div style="font-weight: 700; font-size: var(--text-xs); color: var(--text-primary);">${sanitizeAuditText(log.operatorName, 'مستخدم المنظومة')}</div>
+                  <span class="badge ${badgeCls}" style="font-size: 10px; padding: 1px 6px;">${sanitizeAuditText(log.roleTitleAr || log.operatorRole, 'النظام')}</span>
                 </div>
               </div>
             </td>
             <td>
-              <span class="badge badge-default" style="font-size: 11px;">${log.categoryTitleAr || log.category}</span>
+              <span class="badge badge-default" style="font-size: 11px;">${sanitizeAuditText(log.categoryTitleAr || log.category)}</span>
             </td>
             <td style="font-weight: 700; font-size: var(--text-xs); color: var(--color-primary-950);">
-              ${log.action}
+              ${sanitizeAuditText(log.action)}
             </td>
             <td style="font-size: var(--text-xs); color: var(--text-secondary);">
-              ${log.target || '—'}
+              ${sanitizeAuditText(log.target)}
             </td>
             <td style="text-align: center;">
               <button type="button" class="btn btn-outline btn-sm view-audit-btn" data-log-id="${log.id}" style="padding: 2px 8px; font-size: 11px;">
@@ -1192,14 +1198,19 @@
     }
 
     function showAuditDetailModal(entry) {
+      const sanitizeAuditText = (value, fallback = '—') => {
+        if (value === undefined || value === null) return fallback;
+        const text = String(value).replace(/\bundefined\b/g, 'غير محدد').trim();
+        return text || fallback;
+      };
       document.getElementById('modal-audit-id').textContent = entry.id;
-      document.getElementById('modal-audit-date').textContent = entry.formattedDate || entry.timestamp;
-      document.getElementById('modal-audit-operator').textContent = `${entry.operatorName} (${entry.operatorEmail || 'غير محدد'})`;
-      document.getElementById('modal-audit-role').textContent = entry.roleTitleAr || entry.operatorRole;
-      document.getElementById('modal-audit-category').textContent = entry.categoryTitleAr || entry.category;
-      document.getElementById('modal-audit-action').textContent = entry.action;
-      document.getElementById('modal-audit-target').textContent = entry.target || '—';
-      document.getElementById('modal-audit-details').textContent = entry.details || 'لا توجد ملاحظات أو تفاصيل إضافية مسجلة لهذه العملية.';
+      document.getElementById('modal-audit-date').textContent = sanitizeAuditText(entry.formattedDate || entry.timestamp);
+      document.getElementById('modal-audit-operator').textContent = `${sanitizeAuditText(entry.operatorName, 'مستخدم المنظومة')} (${sanitizeAuditText(entry.operatorEmail, 'غير محدد')})`;
+      document.getElementById('modal-audit-role').textContent = sanitizeAuditText(entry.roleTitleAr || entry.operatorRole, 'النظام');
+      document.getElementById('modal-audit-category').textContent = sanitizeAuditText(entry.categoryTitleAr || entry.category);
+      document.getElementById('modal-audit-action').textContent = sanitizeAuditText(entry.action);
+      document.getElementById('modal-audit-target').textContent = sanitizeAuditText(entry.target);
+      document.getElementById('modal-audit-details').textContent = sanitizeAuditText(entry.details, 'لا توجد ملاحظات أو تفاصيل إضافية مسجلة لهذه العملية.');
       document.getElementById('audit-detail-modal').style.display = 'flex';
     }
 

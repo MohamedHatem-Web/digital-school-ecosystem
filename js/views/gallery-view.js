@@ -154,7 +154,8 @@ function renderAlbumsGrid() {
   const cat = document.getElementById('gallery-cat-filter')?.value || 'all';
 
   const filtered = currentAlbums.filter((a) => {
-    if (cat !== 'all' && a.category !== cat) return false;
+    const albCat = a.categoryId || a.category || 'activities';
+    if (cat !== 'all' && albCat !== cat) return false;
     if (q && !(a.titleAr || '').toLowerCase().includes(q) && !(a.descriptionAr || '').toLowerCase().includes(q)) return false;
     return true;
   });
@@ -166,11 +167,16 @@ function renderAlbumsGrid() {
   }
 
   emptyState.style.display = 'none';
-  grid.innerHTML = filtered.map((alb) => `
+  grid.innerHTML = filtered.map((alb) => {
+    const catKey = alb.categoryId || alb.category || 'activities';
+    const catMeta = MEDIA_CATEGORIES.find((c) => c.id === catKey);
+    const categoryLabel = alb.categoryTitle || catMeta?.nameAr || (catKey !== 'undefined' ? catKey : '') || 'أنشطة مدرسية';
+    const imgSrc = alb.coverImageUrl || alb.coverUrl || '';
+    return `
     <article class="panel" style="overflow: hidden; display: flex; flex-direction: column;">
       <div style="height: 160px; background: var(--bg-surface-subtle); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
-        ${alb.coverImageUrl ? `<img src="${alb.coverImageUrl}" alt="${alb.titleAr}" style="width: 100%; height: 100%; object-fit: cover;">` : `<span style="font-size: 3rem;">📸</span>`}
-        <span class="badge badge-primary" style="position: absolute; top: 10px; right: 10px; box-shadow: var(--shadow-sm);">${alb.categoryTitle || alb.category}</span>
+        ${imgSrc ? `<img src="${imgSrc}" alt="${alb.titleAr}" style="width: 100%; height: 100%; object-fit: cover;">` : `<span style="font-size: 3rem;">📸</span>`}
+        <span class="badge badge-primary" style="position: absolute; top: 10px; right: 10px; box-shadow: var(--shadow-sm);">${categoryLabel}</span>
       </div>
       <div class="panel-body" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
         <div>
@@ -187,7 +193,8 @@ function renderAlbumsGrid() {
         </div>
       </div>
     </article>
-  `).join('');
+  `;
+  }).join('');
 
   grid.querySelectorAll('.delete-album-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {

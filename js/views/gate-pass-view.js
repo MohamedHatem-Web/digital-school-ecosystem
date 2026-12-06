@@ -205,8 +205,11 @@ function renderPassesTable() {
   tbody.querySelectorAll('.approve-pass-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
       btn.disabled = true;
+      const passId = btn.dataset.id;
       try {
-        await approveGatePass(btn.dataset.id, activeUser?.displayName || 'مدير المدرسة', activeSchoolId);
+        await approveGatePass(passId, activeUser?.displayName || 'مدير المدرسة', activeSchoolId);
+        passesList = passesList.map((entry) => entry.id === passId ? { ...entry, status: 'approved' } : entry);
+        renderPassesTable();
         showToast('تم اعتماد التصريح على خادم المدرسة.');
       } catch (error) {
         btn.disabled = false;
@@ -218,8 +221,11 @@ function renderPassesTable() {
   tbody.querySelectorAll('.use-pass-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
       btn.disabled = true;
+      const passId = btn.dataset.id;
       try {
-        await useGatePass(btn.dataset.id, activeSchoolId);
+        await useGatePass(passId, activeSchoolId);
+        passesList = passesList.map((entry) => entry.id === passId ? { ...entry, status: 'used' } : entry);
+        renderPassesTable();
         showToast('تم تسجيل الخروج من البوابة على خادم المدرسة.');
       } catch (error) {
         btn.disabled = false;

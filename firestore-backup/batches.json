@@ -1,0 +1,75 @@
+[
+  {
+    "_id": "batch_1795660274007",
+    "operatorName": "مسؤول التطوير التكنولوجي",
+    "id": "batch_1795660274007",
+    "schoolId": "zewail-school",
+    "batchNumber": "F",
+    "academicYear": "2026/2027",
+    "notes": "",
+    "createdAt": {
+      "seconds": 1795660276,
+      "nanoseconds": 117000000
+    },
+    "activatedCount": 0,
+    "receivedDate": "2026-11-26",
+    "registeredCount": 0,
+    "deliveredCount": 0,
+    "receivedQuantity": 5
+  },
+  {
+    "_id": "batch_1796506633957",
+    "id": "batch_1796506633957",
+    "notes": "",
+    "receivedDate": "2026-12-05",
+    "createdAt": {
+      "seconds": 1796506635,
+      "nanoseconds": 4000000
+    },
+    "activatedCount": 0,
+    "batchNumber": "دفعة اختبار سيند TEST",
+    "academicYear": "2026/2027",
+    "operatorName": "مسؤول التطوير التكنولوجي",
+    "schoolId": "zewail-school",
+    "deliveredCount": 0,
+    "receivedQuantity": 7,
+    "registeredCount": 0
+  },
+  {
+    "_id": "batch_1851639974926",
+    "id": "batch_1851639974926",
+    "deliveredCount": 0,
+    "receivedDate": "2028-09-12",
+    "batchNumber": "W",
+    "operatorName": "مسؤول التطوير التكنولوجي",
+    "createdAt": "2026-11-15T11:23:28.821Z",
+    "notes": "",
+    "activatedCount": 0,
+    "schoolId": "zewail-school",
+    "registeredCount": 0,
+    "updatedAt": {
+      "seconds": 1795659103,
+      "nanoseconds": 357000000
+    },
+    "academicYear": "2026/2027",
+    "receivedQuantity": 26
+  },
+  {
+    "_id": "batch_1852580835269",
+    "notes": "",
+    "schoolId": "zewail-school",
+    "receivedQuantity": 100,
+    "receivedDate": "2028-09-20",
+    "batchNumber": "2027",
+    "createdAt": {
+      "seconds": 1795682654,
+      "nanoseconds": 236000000
+    },
+    "id": "batch_1852580835269",
+    "academicYear": "2026/2027",
+    "activatedCount": 0,
+    "deliveredCount": 0,
+    "operatorName": "مسؤول التطوير التكنولوجي",
+    "registeredCount": 0
+  }
+]

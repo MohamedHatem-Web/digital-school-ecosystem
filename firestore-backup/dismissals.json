@@ -1,0 +1,67 @@
+[
+  {
+    "_id": "dsm_1794075959204",
+    "id": "dsm_1794075959204",
+    "formattedTime": "٠٧‏/١١‏/٢٠٢٦، ٨:٢٥ م",
+    "message": "تم انتهاء اليوم الدراسي رسميًا في مدرسة الأمل الثانوية ومغادرة الطلاب.",
+    "serverTimestamp": "2026-11-07T18:26:03.363Z",
+    "timestamp": "2026-11-07T18:25:59.204Z",
+    "status": "completed",
+    "schoolId": "zewail-school",
+    "authorizedBy": "مدير المدرسة"
+  },
+  {
+    "_id": "dsm_2026-11-23",
+    "authorizedByUid": "IdXgFUgdKtS0hTd43xdqHjagoxS2",
+    "activatedAt": "2026-11-23T17:08:29.657Z",
+    "id": "dsm_2026-11-23",
+    "message": "تم إعلان انتهاء اليوم الدراسي رسميًا وبدء خروج الطلاب بأمان.",
+    "dismissalTime": "19:08",
+    "schoolId": "zewail-school",
+    "authorizedBy": "د. طارق محمود المنشاوي",
+    "formattedTime": "اليوم — 19:08",
+    "dateKey": "2026-11-23",
+    "serverTimestamp": "2026-11-23T17:08:31.414Z",
+    "status": "completed",
+    "timestamp": "2026-11-23T17:08:29.657Z",
+    "authorizedByRole": "director"
+  },
+  {
+    "_id": "dsm_2026-11-26",
+    "message": "تم إعلان انتهاء اليوم الدراسي رسميًا وبدء خروج الطلاب بأمان.",
+    "authorizedBy": "م. حسام الدين عبد العزيز",
+    "schoolId": "zewail-school",
+    "dismissalTime": "12:30",
+    "id": "dsm_2026-11-26",
+    "serverTimestamp": {
+      "seconds": 1795664093,
+      "nanoseconds": 844000000
+    },
+    "authorizedByRole": "tech_specialist",
+    "formattedTime": "اليوم — 12:30",
+    "dateKey": "2026-11-26",
+    "activatedAt": "2026-11-26T03:34:51.088Z",
+    "timestamp": "2026-11-26T03:34:51.088Z",
+    "status": "completed",
+    "authorizedByUid": "gOPMVC8LRJaWukJY5qf1kSKLuaP2"
+  },
+  {
+    "_id": "dsm_2028-09-15",
+    "message": "تم إعلان انتهاء اليوم الدراسي رسميًا وبدء خروج الطلاب بأمان.",
+    "authorizedByUid": "gOPMVC8LRJaWukJY5qf1kSKLuaP2",
+    "id": "dsm_2028-09-15",
+    "authorizedByRole": "tech_specialist",
+    "formattedTime": "اليوم — 01:49",
+    "authorizedBy": "م. حسام الدين عبد العزيز",
+    "schoolId": "zewail-school",
+    "timestamp": "2028-09-14T21:49:24.297Z",
+    "activatedAt": "2028-09-14T21:49:24.297Z",
+    "dateKey": "2028-09-15",
+    "dismissalTime": "01:49",
+    "status": "completed",
+    "serverTimestamp": {
+      "seconds": 1795682785,
+      "nanoseconds": 448000000
+    }
+  }
+]

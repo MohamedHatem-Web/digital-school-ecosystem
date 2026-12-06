@@ -3,7 +3,7 @@ import { DEFAULT_SCHOOL_ID, getSchoolProfile, saveSchoolProfile } from '../servi
 import { getTabletBatches, getTabletDevices } from '../services/tablet-service.js';
 import { summarizeTabletDevices } from '../utils/tablet-metrics.js';
 import { getAuditLogs } from '../services/audit-service.js';
-import { getSchoolClasses, createSchoolClass } from '../services/academic-service.js';
+import { getSchoolClasses, createSchoolClass, updateSchoolClass, deleteSchoolClass } from '../services/academic-service.js';
 import { getStudents } from '../services/student-service.js';
 import { getWeeklyAttendanceTrends } from '../services/attendance-service.js';
 import { getSubjectPerformanceAverages } from '../services/grade-service.js';
@@ -262,6 +262,7 @@ const OVERVIEW_VIEW_MARKUP = String.raw`<div id="admin-attendance-alerts"></div>
                       <th>المرحلة الأكاديمية</th>
                       <th>المقر / القاعة</th>
                       <th>الحالة</th>
+                      <th style="text-align: center; width: 130px;">إجراءات</th>
                     </tr>
                   </thead>
                   <tbody id="classes-table-body">
@@ -272,7 +273,7 @@ const OVERVIEW_VIEW_MARKUP = String.raw`<div id="admin-attendance-alerts"></div>
             </div>
           </div>
 
-          <div class="panel" id="platform-approval-panel" style="display:none;">
+          <div class="panel" id="platform-approval-panel" hidden style="display:none;">
             <div class="panel-header">
               <div>
                 <h3 class="panel-title">اعتمادات المدارس والمنصة العامة</h3>
@@ -407,8 +408,15 @@ export async function renderOverviewView(container, { currentUser, schoolId } = 
     getSchoolProfile(activeSchoolId),
   ]);
   const tabletCounts = summarizeTabletDevices(devices || []);
+  const totalBatchReceived = (batches || []).reduce((sum, b) => sum + Math.max(0, Number(b.receivedQuantity || 0)), 0);
+  const inStoreCount = Math.max(tabletCounts.inventory, totalBatchReceived - tabletCounts.delivered - tabletCounts.maintenance);
+  const effectiveCounts = {
+    ...tabletCounts,
+    inventory: inStoreCount,
+    total: Math.max(tabletCounts.total, totalBatchReceived),
+  };
   const metrics = {
-    'stat-tablets-count': tabletCounts.inventory,
+    'stat-tablets-count': inStoreCount,
     'stat-batches-count': (batches || []).length,
     'stat-delivered-count': tabletCounts.delivered,
     'stat-students-count': (students || []).length,
@@ -423,7 +431,7 @@ export async function renderOverviewView(container, { currentUser, schoolId } = 
   });
 
   await Promise.all([
-    renderOverviewCharts(container, tabletCounts, activeSchoolId),
+    renderOverviewCharts(container, effectiveCounts, activeSchoolId),
     renderAttendanceAlerts(container.querySelector('#admin-attendance-alerts'), currentUser?.role),
     refreshOverviewAuditTrail(container, activeSchoolId),
     loadOverviewClasses(container, activeSchoolId),
@@ -626,10 +634,11 @@ async function renderSubjectBarsChart(container, schoolId) {
 async function loadOverviewClasses(container, schoolId) {
   const tbody = container.querySelector('#classes-table-body');
   if (!tbody) return;
+  let classes = [];
   try {
-    const classes = await getSchoolClasses(schoolId);
+    classes = await getSchoolClasses(schoolId);
     if (!classes?.length) {
-      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:20px;color:var(--text-muted);">لا توجد فصول دراسية مسجلة بعد</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--text-muted);">لا توجد فصول دراسية مسجلة بعد</td></tr>';
     } else {
       tbody.innerHTML = classes.map((item) => `
         <tr>
@@ -637,22 +646,70 @@ async function loadOverviewClasses(container, schoolId) {
           <td style="font-size:var(--text-xs);">${escapeHtml(item.grade || 'المرحلة الثانوية')}</td>
           <td style="font-size:var(--text-xs);color:var(--text-muted);">${escapeHtml(item.room || 'قاعة دراسية')}</td>
           <td><span class="badge badge-success" style="font-size:10.5px;">نشط ومعتمد</span></td>
+          <td style="text-align:center;">
+            <div style="display:inline-flex;gap:4px;">
+              <button type="button" class="btn btn-outline btn-sm edit-class-btn" data-id="${escapeHtml(item.id)}" style="padding:2px 8px;font-size:11px;">✏️ تعديل</button>
+              <button type="button" class="btn btn-outline btn-sm delete-class-btn" data-id="${escapeHtml(item.id)}" data-name="${escapeHtml(item.name)}" style="padding:2px 8px;font-size:11px;color:var(--color-danger-text);">🗑️ حذف</button>
+            </div>
+          </td>
         </tr>
       `).join('');
     }
   } catch (error) {
     console.warn('Overview classes notice:', error);
-    tbody.innerHTML = '<tr><td colspan="4" role="status">تعذر تحميل الفصول الدراسية.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="5" role="status">تعذر تحميل الفصول الدراسية.</td></tr>';
   }
 
   const form = container.querySelector('#new-class-form');
+  const formPanel = container.querySelector('#class-form-panel');
+  const submitClassBtn = form?.querySelector('button[type="submit"]');
+  const resetClassForm = () => {
+    if (!form) return;
+    form.reset();
+    delete form.dataset.editingClassId;
+    if (submitClassBtn) submitClassBtn.textContent = 'حفظ الفصل الدراسي';
+  };
+
+  tbody.querySelectorAll('.edit-class-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = classes.find((c) => c.id === btn.dataset.id);
+      if (!target || !form) return;
+      form.dataset.editingClassId = target.id;
+      container.querySelector('#cls-name').value = target.name || '';
+      container.querySelector('#cls-grade').value = target.grade || 'الصف الأول الثانوي';
+      container.querySelector('#cls-room').value = target.room || '';
+      if (submitClassBtn) submitClassBtn.textContent = 'حفظ تعديلات الفصل';
+      if (formPanel) formPanel.style.display = 'block';
+    });
+  });
+
+  tbody.querySelectorAll('.delete-class-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const confirmed = await showConfirmModal({
+        title: 'حذف فصل دراسي',
+        message: `هل تريد حذف الفصل "${btn.dataset.name || btn.dataset.id}"؟`,
+        danger: true,
+      });
+      if (!confirmed) return;
+      try {
+        await deleteSchoolClass(btn.dataset.id, schoolId);
+        showToast('تم حذف الفصل الدراسي بنجاح.');
+        await loadOverviewClasses(container, schoolId);
+        await refreshOverviewAuditTrail(container, schoolId);
+      } catch (error) {
+        showToast(error.message || 'تعذر حذف الفصل.', 'error');
+      }
+    });
+  });
+
   if (!form || form.dataset.initialized) return;
   form.dataset.initialized = 'true';
-  const formPanel = container.querySelector('#class-form-panel');
   container.querySelector('#toggle-class-form-btn')?.addEventListener('click', () => {
+    resetClassForm();
     if (formPanel) formPanel.style.display = 'block';
   });
   container.querySelector('#cancel-class-btn')?.addEventListener('click', () => {
+    resetClassForm();
     if (formPanel) formPanel.style.display = 'none';
   });
   form.addEventListener('submit', async (event) => {
@@ -662,8 +719,15 @@ async function loadOverviewClasses(container, schoolId) {
     const room = container.querySelector('#cls-room').value.trim();
     if (!name) return;
     try {
-      await createSchoolClass({ name, grade, room }, schoolId);
-      form.reset();
+      const editingId = form.dataset.editingClassId;
+      if (editingId) {
+        await updateSchoolClass(editingId, { name, grade, room }, schoolId);
+        showToast('تم تحديث بيانات الفصل الدراسي.');
+      } else {
+        await createSchoolClass({ name, grade, room }, schoolId);
+        showToast('تمت إضافة الفصل الدراسي.');
+      }
+      resetClassForm();
       if (formPanel) formPanel.style.display = 'none';
       await loadOverviewClasses(container, schoolId);
       await refreshOverviewAuditTrail(container, schoolId);
@@ -768,7 +832,12 @@ async function initializeSchoolProfile(container, schoolId, profile) {
 
 async function initializeSchoolApplications(container, currentUser) {
   const panel = container.querySelector('#platform-approval-panel');
-  if (currentUser?.role !== 'super_admin' || !panel) return;
+  if (!panel) return;
+  if (currentUser?.role !== 'super_admin') {
+    panel.remove();
+    return;
+  }
+  panel.hidden = false;
   panel.style.display = 'block';
   const list = container.querySelector('#school-applications-list');
   const empty = container.querySelector('#school-applications-empty');

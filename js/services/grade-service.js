@@ -276,10 +276,29 @@ export async function getStudentGrades(studentCode = null, schoolId = getCurrent
  * Record or update a student's grade
  */
 export async function recordStudentGrade({ studentCode, studentName, assessmentId, assessmentTitle, subject, score, maxScore, feedback, teacherName }, schoolId = getCurrentSchoolId()) {
-  const gradeId = `grd_${studentCode}_${assessmentId}`;
+  const cleanCode = String(studentCode || '').trim();
+  let gradeId = `grd_${cleanCode}_${assessmentId}`;
+
+  try {
+    const existingSnap = await getDocs(query(
+      collection(db, 'schools', schoolId, 'grades'),
+      where('studentCode', '==', cleanCode)
+    ));
+    const existingMatch = existingSnap.docs.find((gradeDoc) => {
+      const data = gradeDoc.data();
+      return (assessmentId && data.assessmentId === assessmentId) ||
+        (assessmentTitle && data.assessmentTitle === assessmentTitle);
+    });
+    if (existingMatch) {
+      gradeId = existingMatch.id;
+    }
+  } catch (lookupErr) {
+    console.warn('Firestore grade lookup notice:', lookupErr);
+  }
+
   const gradeData = {
     id: gradeId,
-    studentCode: String(studentCode).trim(),
+    studentCode: cleanCode,
     studentName: studentName || 'طالب',
     assessmentId,
     assessmentTitle: assessmentTitle || 'تقييم شهري',
@@ -294,7 +313,7 @@ export async function recordStudentGrade({ studentCode, studentName, assessmentI
 
   try {
     const docRef = doc(db, 'schools', schoolId, 'grades', gradeId);
-    await setDoc(docRef, { ...gradeData, serverUpdatedAt: serverTimestamp() });
+    await setDoc(docRef, { ...gradeData, serverUpdatedAt: serverTimestamp() }, { merge: true });
   } catch (e) {
     console.warn('Firestore recordStudentGrade notice:', e);
   }
