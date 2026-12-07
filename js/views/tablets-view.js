@@ -50,7 +50,7 @@ export async function renderTabletsView(container) {
             <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px;">
               <div class="form-group"><label class="form-label" for="tab-batch-name">اسم الدفعة *</label><input id="tab-batch-name" class="form-control" required maxlength="80" placeholder="مثال: دفعة أكتوبر 2026"></div>
               <div class="form-group"><label class="form-label" for="tab-batch-quantity">الكمية المستلمة *</label><input id="tab-batch-quantity" class="form-control" type="number" min="1" step="1" required placeholder="200"></div>
-              <div class="form-group"><label class="form-label" for="tab-batch-date">تاريخ الاستلام</label><input id="tab-batch-date" class="form-control" type="date"></div>
+              <div class="form-group"><label class="form-label" for="tab-batch-date">تاريخ الاستلام</label><input id="tab-batch-date" class="form-control" type="date" max="${new Date().toISOString().slice(0, 10)}"></div>
             </div>
             <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
               <button type="button" id="tab-cancel-create-batch" class="btn btn-outline">إلغاء</button>

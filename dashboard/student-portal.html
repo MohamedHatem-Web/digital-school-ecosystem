@@ -117,10 +117,10 @@
               </div>
               <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
                 <button type="button" class="btn btn-outline btn-sm" id="print-my-cert-btn" style="padding: 4px 10px; font-size: 12px;">
-                  🖨️ طباعة / حفظ إفادة قيد رسمية (PDF)
+                  🖨️ طباعة إفادة قيد رسمية
                 </button>
                 <button type="button" class="btn btn-primary btn-sm" id="print-my-report-card-btn" style="padding: 4px 10px; font-size: 12px;">
-                  🎓 طباعة / حفظ بيان الدرجات والتقرير الأكاديمي (PDF)
+                  🎓 طباعة بيان الدرجات والتقرير الأكاديمي
                 </button>
               </div>
             </div>
@@ -334,7 +334,7 @@
     import { getTabletDevices } from '../js/services/tablet-service.js';
     import { getStudentGrades } from '../js/services/grade-service.js';
     import { getStudentAttendanceHistory } from '../js/services/attendance-service.js';
-    import { printEnrollmentCertificate } from '../js/utils/export-utils.js';
+    import { printEnrollmentCertificate, printStudentReportCard } from '../js/utils/export-utils.js';
     import { getMessages, sendMessage, markMessageAsRead, getAllowedRecipients } from '../js/services/messaging-service.js';
 
     checkRouteAccess(['student', 'director', 'super_admin']);
@@ -641,15 +641,25 @@
           // Load grades & tablet
           await loadStudentGrades(myStudent.code);
 
-          // Setup print button
+          // Setup print buttons
           const printCertBtn = document.getElementById('print-my-cert-btn');
           if (printCertBtn) {
-            printCertBtn.onclick = () => {
-              printEnrollmentCertificate({
+            printCertBtn.onclick = async () => {
+              await printEnrollmentCertificate({
                 name: myStudent.name,
                 code: myStudent.code,
                 nationalId: myStudent.nationalId || '—',
                 grade: myStudent.grade || 'الصف الأول الثانوي',
+              });
+            };
+          }
+          const printReportBtn = document.getElementById('print-my-report-card-btn');
+          if (printReportBtn) {
+            printReportBtn.onclick = async () => {
+              const studentGrades = await getStudentGrades(myStudent.code, schoolId);
+              await printStudentReportCard({
+                student: myStudent,
+                grades: studentGrades,
               });
             };
           }

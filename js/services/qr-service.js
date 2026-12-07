@@ -118,7 +118,8 @@ export async function registerVerifiedDocument({
   issuedAt = new Date().toISOString(),
 }, schoolId = '') {
   const user = getCurrentUser();
-  if (!user || !DOCUMENT_ISSUER_ROLES.has(user.role)) {
+  const isFamilySelfService = user && ['student', 'parent'].includes(user.role) && ['enrollment', 'report_card'].includes(documentType);
+  if (!user || (!DOCUMENT_ISSUER_ROLES.has(user.role) && !isFamilySelfService)) {
     throw new Error('يجب تسجيل الدخول بحساب مخول لإصدار مستند قابل للتحقق.');
   }
   if (!token || !VERIFIABLE_DOCUMENT_TYPES[documentType]) {

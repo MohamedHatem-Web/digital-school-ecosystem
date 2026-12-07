@@ -16,17 +16,18 @@ export function syncPublicDashboardEntry() {
   const destination = getRoleDashboardUrl(activeUser.role, activeUser.schoolId);
   const userName = activeUser.displayName || 'حسابي';
   const platformEntry = document.querySelector('.platform-admin-login');
+  const isPlatformEntryVisible = Boolean(platformEntry && getComputedStyle(platformEntry).display !== 'none');
   const headerLoginLinks = [...document.querySelectorAll('.header-cta-group a[href*="login"]')];
   const updateDashboardLink = (link) => {
     link.href = destination;
-    link.classList.remove('btn-outline', 'btn-sm');
+    link.classList.remove('btn-outline', 'btn-sm', 'btn-primary');
     link.classList.add('btn-accent', 'btn-md');
     link.textContent = '👤 لوحة التحكم';
     link.setAttribute('aria-label', 'الانتقال إلى لوحة التحكم');
     link.title = `مرحباً ${userName} — الانتقال إلى لوحة التحكم`;
   };
 
-  if (platformEntry) {
+  if (isPlatformEntryVisible) {
     updateDashboardLink(platformEntry);
     headerLoginLinks.forEach((link) => {
       link.hidden = true;

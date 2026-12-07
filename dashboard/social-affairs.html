@@ -125,7 +125,9 @@
   </div>
 
   <script type="module">
+    import { initI18n } from '../js/i18n.js';
     import { checkRouteAccess } from '../js/router-guard.js';
+    initI18n();
     import { initComponents } from '../js/components.js?v=11.0';
     import { renderSocialView } from '../js/views/social-view.js';
     import { renderStudentsView } from '../js/views/students-view.js';

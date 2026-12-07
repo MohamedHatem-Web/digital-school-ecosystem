@@ -796,7 +796,7 @@
     import { checkRouteAccess } from '../js/router-guard.js';
     import { initComponents, showToast, showConfirmModal } from '../js/components.js?v=11.0';
     import { initI18n } from '../js/i18n.js';
-    import { getCurrentUser } from '../js/auth.js';
+    import { getCurrentUser, ROLES_METADATA } from '../js/auth.js';
     import { DEFAULT_SCHOOL_ID } from '../js/services/school-service.js';
     import { getAuditLogs, recordAuditEvent, filterAuditLogs, exportAuditLogsToCsv, AUDIT_ROLES_MAP, AUDIT_CATEGORIES_MAP } from '../js/services/audit-service.js';
     import { getCmsItems, createCmsItem, deleteCmsItem } from '../js/services/cms-service.js';
@@ -952,7 +952,9 @@
       const liveEl = document.getElementById('dismissal-live-status');
       const historyEl = document.getElementById('dismissal-history');
 
-      if (!dateInput.value) dateInput.value = getCairoDateKey();
+      const todayDateKey = getCairoDateKey();
+      dateInput.max = todayDateKey;
+      if (!dateInput.value) dateInput.value = todayDateKey;
 
       const getSelectedRecord = () => dismissalRecords.find((record) =>
         record.dateKey === dateInput.value
@@ -973,7 +975,7 @@
             <div><strong>التاريخ:</strong> ${record.dateKey}</div>
             <div><strong>الوقت:</strong> ${record.dismissalTime || 'غير محدد بعد'}</div>
             <div><strong>اعتمد بواسطة:</strong> ${record.authorizedBy || 'غير مسجل'}</div>
-            <div><strong>الصفة:</strong> ${record.authorizedByRole || 'موظف مخول'}</div>
+            <div><strong>الصفة:</strong> ${ROLES_METADATA[record.authorizedByRole]?.titleAr || record.authorizedByRole || 'موظف مخول'}</div>
           `;
         } else if (record?.status === 'cancelled') {
           timeInput.value = record.dismissalTime || '';
@@ -990,7 +992,7 @@
                 <span style="margin-inline-start:8px;">${record.status === 'cancelled' ? 'ملغي' : 'معتمد'}</span>
                 <span style="margin-inline-start:8px;">${record.dismissalTime || 'بدون وقت محدد'}</span>
                 <span style="display:block;color:var(--text-muted);font-size:12px;margin-top:4px;">
-                  المنفذ: ${record.authorizedBy || 'غير مسجل'} — ${record.authorizedByRole || ''}
+                  المنفذ: ${record.authorizedBy || 'غير مسجل'} — ${ROLES_METADATA[record.authorizedByRole]?.titleAr || record.authorizedByRole || ''}
                 </span>
               </div>
             `).join('')

@@ -159,7 +159,7 @@ export async function renderStudentsView(container) {
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="new-stu-birthdate">تاريخ الميلاد</label>
-                  <input type="date" id="new-stu-birthdate" class="form-control">
+                  <input type="date" id="new-stu-birthdate" class="form-control" max="${new Date().toISOString().slice(0, 10)}">
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="new-stu-age-oct1">السن في 1 أكتوبر</label>
@@ -210,7 +210,7 @@ export async function renderStudentsView(container) {
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="new-stu-registered-date">تاريخ الالتحاق</label>
-                  <input type="date" id="new-stu-registered-date" class="form-control" value="${new Date().toISOString().slice(0, 10)}">
+                  <input type="date" id="new-stu-registered-date" class="form-control" max="${new Date().toISOString().slice(0, 10)}" value="${new Date().toISOString().slice(0, 10)}">
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="new-stu-academic-year">العام الدراسي</label>
@@ -243,7 +243,7 @@ export async function renderStudentsView(container) {
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="new-stu-transfer-date">تاريخ التحويل</label>
-                  <input type="date" id="new-stu-transfer-date" class="form-control">
+                  <input type="date" id="new-stu-transfer-date" class="form-control" max="${new Date().toISOString().slice(0, 10)}">
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="new-stu-phone">هاتف الطالب (إن وُجد)</label>
@@ -474,7 +474,7 @@ function renderStudentsTable() {
         <div style="font-size: 11px; color: var(--text-muted); font-family: var(--font-mono);">${s.parentInfo?.parentPhone || s.parentInfo?.phone || '—'}</div>
       </td>
       <td style="text-align: center;">
-        <div style="display: inline-flex; gap: 4px;">
+        <div style="display: inline-flex; gap: 4px; flex-wrap: wrap; justify-content: center;">
           <button type="button" class="btn btn-outline btn-sm edit-stu-btn" data-code="${s.code}" title="تعديل بيانات الطالب" style="padding: 2px 7px; font-size: 11px;">
             ✏️
           </button>
@@ -928,7 +928,10 @@ function bindStudentsEvents(container) {
   });
 
   confirmImportBtn?.addEventListener('click', async () => {
-    if (!parsedImportStudents.length) return;
+    if (!parsedImportStudents.length) {
+      showToast('يرجى اختيار ملف CSV صالح يحتوي على بيانات طلاب أولاً.', 'error');
+      return;
+    }
     confirmImportBtn.disabled = true;
     confirmImportBtn.textContent = 'جارٍ القيد بالسجلات...';
 

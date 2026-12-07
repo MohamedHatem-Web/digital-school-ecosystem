@@ -499,16 +499,17 @@
   color: var(--text-secondary);
   font-weight: 700;
   font-size: var(--text-xs);
-  padding: 0.75rem 1rem;
+  padding: 0.55rem 0.65rem;
   border-bottom: 1px solid var(--border-subtle);
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .data-table td {
-  padding: 0.75rem 1rem;
+  padding: 0.55rem 0.65rem;
   border-bottom: 1px solid var(--border-light);
   color: var(--text-primary);
   vertical-align: middle;
+  font-size: var(--text-xs);
 }
 
 .data-table tbody tr:hover {
@@ -685,4 +686,39 @@
 
 [data-theme="dark"] .table tbody tr:hover {
   background-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+/* Bilingual LTR overrides for dashboards (Arabic RTL remains untouched) */
+html[dir="ltr"] body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Cairo", sans-serif;
+}
+
+html[dir="ltr"] .dashboard-sidebar {
+  right: auto;
+  left: 0;
+}
+
+@media (max-width: 1023px) {
+  html[dir="ltr"] .dashboard-sidebar {
+    transform: translateX(-100%);
+  }
+}
+
+html[dir="ltr"] .dashboard-layout.sidebar-collapsed .dashboard-sidebar {
+  transform: translateX(-100%) !important;
+}
+
+@media (min-width: 1024px) {
+  html[dir="ltr"] .dashboard-main {
+    margin-right: 0;
+    margin-left: var(--sidebar-width);
+  }
+  html[dir="ltr"] .dashboard-layout.sidebar-collapsed .dashboard-main {
+    margin-left: 0 !important;
+  }
+}
+
+html[dir="ltr"] .sidebar-link.active {
+  border-right: none;
+  border-left: 3px solid var(--color-accent-500);
 }

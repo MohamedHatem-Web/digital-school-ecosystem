@@ -12,6 +12,7 @@ import {
   MEDIA_CATEGORIES,
 } from '../services/media-service.js';
 import { showToast, showConfirmModal } from '../components.js';
+import { formatArabicCount } from '../utils/arabic-plural.js';
 
 let isInitialized = false;
 let currentAlbums = [];
@@ -142,7 +143,7 @@ async function loadAlbums() {
   if (!grid) return;
 
   currentAlbums = await getAlbums('zewail-school');
-  if (countBadge) countBadge.textContent = `${currentAlbums.length} ألبومات`;
+  if (countBadge) countBadge.textContent = formatArabicCount(currentAlbums.length, { zero: '0 ألبوم', one: 'ألبوم', two: 'ألبومان', few: 'ألبومات', many: 'ألبومًا' });
 
   renderAlbumsGrid();
 }

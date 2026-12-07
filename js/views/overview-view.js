@@ -29,6 +29,9 @@ const OVERVIEW_VIEW_MARKUP = String.raw`<div id="admin-attendance-alerts"></div>
               </p>
             </div>
             <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
+              <button type="button" id="export-full-backup-btn" class="btn btn-outline btn-md" style="font-weight: 700;" title="تنزيل نسخة احتياطية كاملة لبيانات المدرسة">
+                💾 نسخة احتياطية كاملة (JSON)
+              </button>
               <button type="button" id="trigger-dismissal-btn" class="btn btn-warning btn-md" style="font-weight: 700;" title="فتح تبويب خطة الانصراف اليومي">
                 🔔 خطة انصراف اليوم الدراسي
               </button>
@@ -428,6 +431,45 @@ export async function renderOverviewView(container, { currentUser, schoolId } = 
 
   container.querySelector('#trigger-dismissal-btn')?.addEventListener('click', () => {
     window.location.hash = 'dismissals';
+  });
+
+  container.querySelector('#export-full-backup-btn')?.addEventListener('click', async () => {
+    const btn = container.querySelector('#export-full-backup-btn');
+    if (btn) btn.disabled = true;
+    try {
+      const [classesList, logsList, gatePassesList, trends] = await Promise.all([
+        getSchoolClasses(activeSchoolId).catch(() => []),
+        getAuditLogs(activeSchoolId).catch(() => []),
+        getGatePasses(activeSchoolId).catch(() => []),
+        getWeeklyAttendanceTrends(activeSchoolId).catch(() => null),
+      ]);
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        schoolId: activeSchoolId,
+        profile,
+        classes: classesList || [],
+        students: students || [],
+        batches: batches || [],
+        devices: devices || [],
+        gatePasses: gatePassesList || [],
+        attendanceTrends: trends,
+        auditLogs: logsList || [],
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `dse_backup_${activeSchoolId}_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('تم تحميل النسخة الاحتياطية الكاملة بنجاح.');
+    } catch (err) {
+      showToast(err.message || 'تعذر تصدير النسخة الاحتياطية.', 'error');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
   });
 
   await Promise.all([

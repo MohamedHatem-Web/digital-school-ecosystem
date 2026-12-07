@@ -4,6 +4,7 @@
 // ==========================================================================
 
 import { getSchoolProfile } from '../services/school-service.js';
+import { getCurrentUser } from '../auth.js';
 import { generateQRCodeUrl, generateVerificationToken, buildVerificationUrl, registerVerifiedDocument } from '../services/qr-service.js';
 
 function escapeHtml(value) {
@@ -23,6 +24,7 @@ function openPrintWindow(message, useToast = false) {
 async function registerPrintVerification(printWindow, record, schoolId) {
   try {
     await registerVerifiedDocument(record, schoolId);
+    return true;
   } catch (error) {
     printWindow?.close();
     throw error;
@@ -475,6 +477,119 @@ export async function printEnrollmentCertificate(student = {}) {
       <script>
         window.onload = function() { window.print(); };
       </script>
+    </body>
+    </html>
+  `);
+  printWindow.document.close();
+}
+
+/**
+ * Print Official Student Report Card with QR Verification (بيان درجات معتمد)
+ */
+export async function printStudentReportCard({ student = {}, grades = [] } = {}) {
+  const printWindow = openPrintWindow('يرجى السماح بالنوافذ المنبثقة لطباعة بيان الدرجات.');
+  if (!printWindow) return;
+  const profile = await getSchoolProfile();
+  const schoolName = profile?.nameAr || 'المدرسة الثانوية الرسمية';
+  const adminName = profile?.administration || 'الإدارة التعليمية';
+  const dateStr = new Intl.DateTimeFormat('ar-EG', { dateStyle: 'full' }).format(new Date());
+
+  const verifyToken = generateVerificationToken('RC', student.code || '');
+  const verifyUrl = buildVerificationUrl('report_card', verifyToken);
+  const qrUrl = generateQRCodeUrl(verifyUrl, 130);
+  await registerPrintVerification(printWindow, {
+    token: verifyToken,
+    documentType: 'report_card',
+    documentTitle: `بيان الدرجات والتقرير الأكاديمي — ${student.name || ''}`,
+    studentName: student.name,
+    studentCode: student.code,
+    grade: student.grade,
+    className: student.className || student.classId,
+    schoolName,
+    academicYear: profile?.academicYear || '2026/2027',
+  }, profile?.schoolId);
+
+  const validGrades = (grades || []).filter((g) => Number(g.maxScore) > 0);
+  const totalScore = validGrades.reduce((sum, g) => sum + (Number(g.score) || 0), 0);
+  const totalMax = validGrades.reduce((sum, g) => sum + (Number(g.maxScore) || 0), 0);
+  const pct = totalMax > 0 ? Math.round((totalScore / totalMax) * 1000) / 10 : 0;
+
+  printWindow.document.write(`
+    <!DOCTYPE html>
+    <html lang="ar" dir="rtl">
+    <head>
+      <meta charset="UTF-8">
+      <title>بيان الدرجات الرسمي — ${escapeHtml(student.name || 'طالب')}</title>
+      <style>
+        ${PRINT_CSS}
+        .summary-box { display:flex; justify-content:space-between; gap:12px; padding:12px 16px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; margin-bottom:18px; font-size:13px; }
+        .qr-footer { display:flex; justify-content:space-between; align-items:flex-end; margin-top:28px; }
+        .qr-box { text-align:center; border:1px solid #cbd5e1; padding:10px; border-radius:6px; }
+      </style>
+    </head>
+    <body>
+      <div class="print-header">
+        <div class="print-header-col">
+          <div>جمهورية مصر العربية</div>
+          <div>وزارة التربية والتعليم والتعليم الفني</div>
+          <div>${escapeHtml(adminName)}</div>
+          <div>${escapeHtml(schoolName)}</div>
+        </div>
+        <div class="print-header-col left">
+          <div>${escapeHtml(dateStr)}</div>
+          <div>بيان درجات رسمي معتمد</div>
+        </div>
+      </div>
+
+      <div class="print-title">
+        <h1>بيان الدرجات والتقرير الأكاديمي</h1>
+        <p style="font-size:13px;color:#475569;">العام الدراسي ${escapeHtml(profile?.academicYear || '2026/2027')}</p>
+      </div>
+
+      <div class="summary-box">
+        <div>الطالب: <strong>${escapeHtml(student.name || '—')}</strong></div>
+        <div>كود الطالب: <strong>${escapeHtml(student.code || '—')}</strong></div>
+        <div>الصف والفصل: <strong>${escapeHtml(student.grade || '—')}</strong></div>
+        <div>المجموع: <strong>${validGrades.length ? `${totalScore} / ${totalMax} (${pct}%)` : '—'}</strong></div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>تاريخ الرصد</th>
+            <th>المادة</th>
+            <th>التقييم / الاختبار</th>
+            <th>الدرجة</th>
+            <th>ملاحظات المعلم</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${(grades || []).length
+            ? grades.map((g) => `
+              <tr>
+                <td>${escapeHtml(g.recordedDate || '—')}</td>
+                <td><strong>${escapeHtml(g.subject || 'عام')}</strong></td>
+                <td>${escapeHtml(g.assessmentTitle || 'تقييم')}</td>
+                <td><strong>${escapeHtml(g.score)} / ${escapeHtml(g.maxScore)}</strong></td>
+                <td>${escapeHtml(g.feedback || '—')}</td>
+              </tr>
+            `).join('')
+            : '<tr><td colspan="5" style="text-align:center;">لا توجد درجات مرصودة حتى الآن</td></tr>'}
+        </tbody>
+      </table>
+
+      <div class="qr-footer">
+        <div style="font-size:12px;color:#475569;">
+          <div>مستند صادر إلكترونيًا من المنظومة الرقمية الموحدة (DSE)</div>
+          <div>يُتحقق من صحته بمسح رمز QR أو إدخال رمز التحقق في صفحة التحقق</div>
+        </div>
+        <div class="qr-box">
+          <img src="${qrUrl}" alt="QR" style="width:100px;height:100px;display:block;margin:0 auto 4px;">
+          <code style="font-size:10px;letter-spacing:1px;">${verifyToken}</code>
+        </div>
+      </div>
+
+      <script>window.onload = function() { window.print(); };</script>
     </body>
     </html>
   `);

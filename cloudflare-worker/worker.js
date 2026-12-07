@@ -62,6 +62,10 @@ export default {
       return handleCreateAccountInvitation(request, requestEnv);
     }
 
+    if (url.pathname === '/api/admin/account-invitations/revoke' && request.method === 'POST') {
+      return handleRevokeAccountInvitation(request, requestEnv);
+    }
+
     if (url.pathname === '/api/admin/link-student-family' && request.method === 'POST') {
       return handleLinkEnrolledStudentFamily(request, requestEnv);
     }
@@ -747,6 +751,45 @@ async function handleCreateAccountInvitation(request, env) {
     }, 202, env);
   } catch (error) {
     return jsonResponse({ error: error.message || 'تعذر إنشاء رابط دعوة الحساب.' }, error.status || 500, env);
+  }
+}
+
+async function handleRevokeAccountInvitation(request, env) {
+  try {
+    const operator = await verifyAuth(request, env);
+    if (!['director', 'tech_specialist', 'super_admin'].includes(operator.role)) {
+      return jsonResponse({ error: 'غير مصرح لك بإلغاء دعوات الحسابات.' }, 403, env);
+    }
+    const body = await request.json().catch(() => ({}));
+    const invitationId = String(body.invitationId || '').trim();
+    if (!invitationId) {
+      return jsonResponse({ error: 'معرّف الدعوة مطلوب.' }, 400, env);
+    }
+    const projectId = env.FIREBASE_PROJECT_ID || 'digital-school-ecosystem';
+    const adminToken = await getFirebaseAdminAccessToken(env);
+    const docUrl = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/accountInvitations/${encodeURIComponent(invitationId)}`;
+    const getRes = await fetch(docUrl, { headers: { Authorization: `Bearer ${adminToken}` } });
+    if (getRes.status === 404) {
+      return jsonResponse({ success: true, alreadyDeleted: true }, 200, env);
+    }
+    if (!getRes.ok) {
+      return jsonResponse({ error: 'تعذر التحقق من سجل الدعوة.' }, 502, env);
+    }
+    const docJson = await getRes.json().catch(() => ({}));
+    const invSchoolId = docJson?.fields?.schoolId?.stringValue || '';
+    if (operator.role !== 'super_admin' && invSchoolId && invSchoolId !== operator.schoolId) {
+      return jsonResponse({ error: 'لا يمكنك إلغاء دعوة تخص مدرسة أخرى.' }, 403, env);
+    }
+    const delRes = await fetch(docUrl, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${adminToken}` },
+    });
+    if (!delRes.ok) {
+      return jsonResponse({ error: 'تعذر حذف الدعوة من قاعدة البيانات.' }, 502, env);
+    }
+    return jsonResponse({ success: true, invitationId }, 200, env);
+  } catch (error) {
+    return jsonResponse({ error: error.message || 'تعذر إلغاء الدعوة.' }, error.status || 500, env);
   }
 }
 

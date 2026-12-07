@@ -73,6 +73,11 @@ export function sanitizeStudentRecord(student, schoolId = DEFAULT_SCHOOL_ID) {
   if (!student.className && placementParts.length > 1) {
     student.className = placementParts.slice(1).join(' — ');
   }
+  if (!student.classId) {
+    const classLabel = String(student.className || rawGrade || '').trim();
+    if (classLabel.includes('1/1')) student.classId = 'cls_demo_sec1_1';
+    else if (classLabel.includes('1/2')) student.classId = 'cls_demo_sec1_2';
+  }
   student.email = student.email || generateOfficialStudentEmail(student.code) || (student.code ? `${student.code}@dse.edu.eg` : '');
   student.status = student.status || 'enrolled';
   student.nationalId = student.nationalId || '';

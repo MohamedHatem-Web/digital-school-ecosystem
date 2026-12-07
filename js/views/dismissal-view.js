@@ -1,4 +1,4 @@
-import { getCurrentUser } from '../auth.js';
+import { getCurrentUser, ROLES_METADATA } from '../auth.js';
 import { DEFAULT_SCHOOL_ID } from '../services/school-service.js';
 import { showConfirmModal, showToast } from '../components.js';
 import {
@@ -79,7 +79,9 @@ export async function renderDismissalView(container) {
   const historyEl = container.querySelector('#dismissal-history');
   let dismissalRecords = [];
 
-  dateInput.value = getCairoDateKey();
+  const todayKey = getCairoDateKey();
+  dateInput.max = todayKey;
+  dateInput.value = todayKey;
 
   const getSelectedRecord = () => dismissalRecords.find((record) => record.dateKey === dateInput.value);
 
@@ -98,7 +100,7 @@ export async function renderDismissalView(container) {
         <div><strong>التاريخ:</strong> ${record.dateKey}</div>
         <div><strong>الوقت:</strong> ${record.dismissalTime || 'غير محدد بعد'}</div>
         <div><strong>اعتمد بواسطة:</strong> ${record.authorizedBy || 'غير مسجل'}</div>
-        <div><strong>الصفة:</strong> ${record.authorizedByRole || 'موظف مخول'}</div>
+        <div><strong>الصفة:</strong> ${ROLES_METADATA[record.authorizedByRole]?.titleAr || record.authorizedByRole || 'موظف مخول'}</div>
       `;
     } else if (record?.status === 'cancelled') {
       timeInput.value = record.dismissalTime || '';
@@ -115,7 +117,7 @@ export async function renderDismissalView(container) {
             <span style="margin-inline-start:8px;">${record.status === 'cancelled' ? 'ملغي' : 'معتمد'}</span>
             <span style="margin-inline-start:8px;">${record.dismissalTime || 'بدون وقت محدد'}</span>
             <span style="display:block;color:var(--text-muted);font-size:12px;margin-top:4px;">
-              المنفذ: ${record.authorizedBy || 'غير مسجل'} — ${record.authorizedByRole || ''}
+              المنفذ: ${record.authorizedBy || 'غير مسجل'} — ${ROLES_METADATA[record.authorizedByRole]?.titleAr || record.authorizedByRole || ''}
             </span>
           </div>
         `).join('')

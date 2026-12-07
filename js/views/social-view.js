@@ -14,7 +14,9 @@ import { getNotifications } from '../services/notification-service.js';
 import { getSchoolProfile, DEFAULT_SCHOOL_ID } from '../services/school-service.js';
 import { getCurrentUser } from '../auth.js';
 import { printHtmlAsPdf } from '../utils/pdf-export.js';
+import { exportToCsv, printOfficialDocument } from '../utils/export-utils.js';
 import { showToast } from '../components.js';
+import { formatArabicCount } from '../utils/arabic-plural.js';
 
 let isInitialized = false;
 let casesList = [];
@@ -171,7 +173,7 @@ export async function renderSocialView(container) {
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="soc-incident-date">تاريخ الواقعة *</label>
-                  <input id="soc-incident-date" class="form-control" type="date" required>
+                  <input id="soc-incident-date" class="form-control" type="date" max="${new Date().toISOString().slice(0, 10)}" required>
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="soc-incident-regulation">مستوى لائحة الانضباط</label>
@@ -212,9 +214,13 @@ export async function renderSocialView(container) {
 
         <!-- Disciplinary Cases Table -->
         <div class="panel" style="padding: 0; overflow: hidden;">
-          <div class="panel-header" style="display: flex; justify-content: space-between; align-items: center;">
+          <div class="panel-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-2);">
             <h3 class="panel-title" style="margin: 0;">سجل الإنذارات وقضايا الانضباط المسجلة</h3>
-            <span id="soc-cases-badge" class="badge badge-warning">0 قرارات</span>
+            <div style="display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap;">
+              <button type="button" id="soc-export-csv-btn" class="btn btn-outline btn-sm">📥 تصدير Excel</button>
+              <button type="button" id="soc-print-list-btn" class="btn btn-outline btn-sm">🖨️ طباعة</button>
+              <span id="soc-cases-badge" class="badge badge-warning">0 قرارات</span>
+            </div>
           </div>
           <div class="table-wrap" style="border: none;">
             <table class="data-table">
@@ -295,7 +301,22 @@ async function loadSocialData() {
   incidentsList = incidents || [];
 
   const badge = document.getElementById('soc-cases-badge');
-  if (badge) badge.textContent = `${casesList.length} قرارات`;
+  if (badge) badge.textContent = formatArabicCount(casesList.length, { zero: '0 قرار', one: 'قرار', two: 'قراران', few: 'قرارات', many: 'قرارًا' });
+  document.getElementById('soc-export-csv-btn')?.addEventListener('click', () => {
+    exportToCsv(
+      'سجل_الإنذارات_والانضباط',
+      ['التاريخ', 'اسم الطالب', 'كود الطالب', 'المستوى', 'الإجراء المتخذ', 'السبب والملاحظات'],
+      casesList.map((c) => [c.date || c.createdAt || '', c.studentName || '', c.studentCode || '', getSeverityLabel(c.severityLevel || c.level || 'level_1'), getActionLabel(c), c.reason || c.details || c.description || ''])
+    );
+  }, { once: true });
+  document.getElementById('soc-print-list-btn')?.addEventListener('click', async () => {
+    await printOfficialDocument({
+      title: 'سجل الإنذارات وقضايا الانضباط المدرسي',
+      subtitle: `عدد القرارات المسجلة: ${casesList.length}`,
+      tableHeaders: ['التاريخ', 'اسم الطالب', 'الكود', 'المستوى', 'الإجراء المتخذ'],
+      tableRows: casesList.map((c) => [c.date || c.createdAt || '—', c.studentName || '—', c.studentCode || '—', getSeverityLabel(c.severityLevel || c.level || 'level_1'), getActionLabel(c)]),
+    });
+  }, { once: true });
 
   const escapeNotices = (notifications || []).filter((notice) => notice.category === 'attendance' && String(notice.title || '').includes('هروب'));
   const escapeCount = document.getElementById('soc-escape-count');
@@ -344,7 +365,7 @@ async function loadSocialData() {
   const incidentsTbody = document.getElementById('soc-incidents-tbody');
   const incidentsEmpty = document.getElementById('soc-incidents-empty');
   const incidentsBadge = document.getElementById('soc-incidents-badge');
-  if (incidentsBadge) incidentsBadge.textContent = `${incidentsList.length} مواقف`;
+  if (incidentsBadge) incidentsBadge.textContent = formatArabicCount(incidentsList.length, { zero: '0 موقف', one: 'موقف', two: 'موقفان', few: 'مواقف', many: 'موقفًا' });
   if (incidentsTbody) incidentsTbody.innerHTML = incidentsList.map((incident) => `
     <tr>
       <td>${escapeHtml(incident.date || '—')}</td>
@@ -459,7 +480,7 @@ function renderCasesTable() {
       <td style="font-weight: 700; font-size: var(--text-xs); color: var(--color-primary-900);">${escapeHtml(getActionLabel(c))}</td>
       <td style="font-size: var(--text-xs); color: var(--text-secondary);">السبب والملاحظات ضمن التفاصيل</td>
       <td style="text-align: center;"><button type="button" class="btn btn-sm btn-outline" data-case-details="${index}" aria-expanded="false">عرض التفاصيل</button></td>
-      <td style="text-align: center;"><button type="button" class="btn btn-sm btn-outline" data-case-print="${index}">طباعة PDF</button></td>
+      <td style="text-align: center;"><button type="button" class="btn btn-sm btn-outline" data-case-print="${index}">طباعة</button></td>
       <td style="text-align: center;"><span class="badge badge-success">مسجل</span></td>
     </tr>
     <tr class="case-details-row" style="display: none;">
@@ -603,7 +624,7 @@ function bindSocialEvents(container) {
         }, schoolId);
         form.reset();
         panel.style.display = 'none';
-        alert('تم حفظ القرار وإرسال إشعار لولي الأمر داخل المنظومة. استخدم «طباعة PDF» لإخراج النسخة الورقية.');
+        alert('تم حفظ القرار وإرسال إشعار لولي الأمر داخل المنظومة. استخدم «طباعة» لإخراج النسخة الورقية.');
         await loadSocialData();
       } catch (err) {
         alert(err.message || 'حدث خطأ أثناء إصدار القرار.');

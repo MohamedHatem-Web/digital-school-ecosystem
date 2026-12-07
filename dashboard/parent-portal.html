@@ -300,6 +300,7 @@
     import { initComponents } from '../js/components.js?v=11.0';
     import { initI18n } from '../js/i18n.js';
     import { getCurrentUser } from '../js/auth.js';
+    import { formatArabicCount } from '../js/utils/arabic-plural.js';
     import { DEFAULT_SCHOOL_ID, getSchoolProfile } from '../js/services/school-service.js';
     import { getStudents } from '../js/services/student-service.js';
     import { getSchoolClasses } from '../js/services/academic-service.js';
@@ -700,7 +701,7 @@
                   <div style="font-size: var(--text-xl); font-weight: 800; color: var(--color-primary-950);">
                     ${validGrades.length > 0 ? `${overallPct}% (${totalScore} / ${totalMax})` : 'لا توجد درجات'}
                   </div>
-                  <small style="color: var(--text-muted);">${validGrades.length > 0 ? `تقدير: ${overallRating} · ${validGrades.length} تقييمات` : 'لم تُرصد درجات بعد'}</small>
+                  <small style="color: var(--text-muted);">${validGrades.length > 0 ? `تقدير: ${overallRating} · ${formatArabicCount(validGrades.length, { zero: '0 تقييم', one: 'تقييم', two: 'تقييمين', few: 'تقييمات', many: 'تقييمًا' })}` : 'لم تُرصد درجات بعد'}</small>
                 </div>
                 <div style="padding: var(--space-4); background: var(--bg-surface-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);">
                   <div style="font-size: var(--text-xs); color: var(--text-muted); margin-bottom: var(--space-1);">📋 الحضور والغياب:</div>

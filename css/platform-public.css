@@ -2,9 +2,11 @@
   display: none;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 4px;
-  flex: 1;
+  flex: 1 1 auto;
   min-width: 0;
+  padding-inline: 4px;
 }
 
 html[data-platform-root="true"] .platform-public-nav,
@@ -13,7 +15,7 @@ body.platform-public-page .platform-public-nav {
 }
 
 .platform-public-nav-link {
-  padding: 8px 10px;
+  padding: 7px 9px;
   border: 1px solid transparent;
   border-radius: 9px;
   color: var(--text-secondary);
@@ -160,10 +162,13 @@ body.platform-public-page .site-header {
   backdrop-filter: blur(16px);
 }
 
+html[data-platform-root="true"] .site-nav-container,
 body.platform-public-page .site-nav-container {
-  max-width: 1080px;
+  max-width: 1280px;
   min-height: 76px;
+  height: auto;
   padding-inline: 18px;
+  gap: 12px;
 }
 
 body.platform-public-page .header-cta-group {
@@ -521,7 +526,7 @@ html[data-theme="light"] .platform-tracking-status[data-status="rejected"] {
   color: #b91c1c;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1024px) {
   html[data-platform-root="true"] .site-header,
   body.platform-public-page .site-header {
     height: auto !important;
@@ -533,6 +538,7 @@ html[data-theme="light"] .platform-tracking-status[data-status="rejected"] {
     min-height: 68px;
     flex-wrap: wrap;
     padding-block: 10px;
+    gap: 10px 14px;
   }
 
   html[data-platform-root="true"] .platform-public-nav,
@@ -541,7 +547,8 @@ html[data-theme="light"] .platform-tracking-status[data-status="rejected"] {
     width: 100%;
     flex-basis: 100%;
     flex-wrap: wrap;
-    padding-top: 3px;
+    padding-top: 4px;
+    padding-inline: 0;
   }
 
   html[data-platform-root="true"] .platform-directory-tools {
@@ -590,4 +597,13 @@ html[data-theme="light"] .platform-tracking-status[data-status="rejected"] {
     width: min(100% - 24px, 1000px);
     padding-top: 24px;
   }
+}
+
+/* Bilingual LTR overrides (Arabic RTL remains untouched) */
+html[dir="ltr"] body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Cairo", sans-serif;
+}
+
+html[dir="ltr"] .platform-directory-tools {
+  text-align: left;
 }

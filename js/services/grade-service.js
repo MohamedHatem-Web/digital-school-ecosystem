@@ -247,7 +247,7 @@ export async function getStudentGrades(studentCode = null, schoolId = getCurrent
     }
   }
 
-  if (currentUser?.role !== 'director') return [];
+  if (!['director', 'tech_specialist', 'super_admin'].includes(currentUser?.role)) return [];
 
   const cacheKey = `${CACHE_GRADES_KEY}${schoolId}`;
   try {

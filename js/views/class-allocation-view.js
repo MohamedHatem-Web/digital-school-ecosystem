@@ -37,7 +37,9 @@ export async function renderClassAllocationView(container) {
                 <label class="form-label" for="allocation-grade">الصف المستهدف</label>
                 <select id="allocation-grade" class="form-control" required><option value="">جارٍ تحميل الصفوف...</option></select>
               </div>
-              <button type="submit" class="btn btn-primary">معاينة التوزيع</button>
+              <div class="form-group" style="display:flex;align-items:flex-end;">
+                <button type="submit" class="btn btn-primary btn-md" style="width:auto;">معاينة التوزيع</button>
+              </div>
             </form>
           </div>
         </section>
@@ -105,7 +107,7 @@ function renderPreview(container, allocation) {
           <h2 class="panel-title" style="margin:0;">معاينة ${escapeHtml(allocation.grade)} · ${escapeHtml(allocation.academicYear)}</h2>
           <p style="margin:4px 0 0;color:var(--text-muted);font-size:var(--text-xs);">${allocation.eligibleCount} طالبًا في ${allocation.classes.length} فصلًا</p>
         </div>
-        <button id="class-allocation-save" type="button" class="btn btn-primary" ${!allocation.eligibleCount || readOnly ? 'disabled' : ''}>اعتماد التوزيع وحفظه</button>
+        <button id="class-allocation-save" type="button" class="btn btn-primary btn-md" style="flex-shrink:0;" ${!allocation.eligibleCount || readOnly ? 'disabled' : ''}>اعتماد التوزيع وحفظه</button>
       </div>
       ${readOnly ? '<div class="panel-body"><p role="status">المعاينة متاحة، لكن اعتماد التوزيع يتطلب صلاحية شؤون الطلاب أو الإدارة.</p></div>' : ''}
       <div class="table-wrap">

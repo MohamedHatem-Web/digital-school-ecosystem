@@ -14,6 +14,8 @@ import { getStudents } from '../services/student-service.js';
 import { getCurrentUser } from '../auth.js';
 import { DEFAULT_SCHOOL_ID } from '../services/school-service.js';
 import { showToast } from '../components.js';
+import { formatArabicCount } from '../utils/arabic-plural.js';
+import { exportToCsv, printOfficialDocument } from '../utils/export-utils.js';
 
 let isInitialized = false;
 let passesList = [];
@@ -38,7 +40,9 @@ export async function renderGatePassView(container) {
               إصدار تصاريح الخروج الاستثنائية للطلاب، الاعتماد الإداري، والتحقق الأمني بالبوابة.
             </p>
           </div>
-          <div>
+          <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
+            <button type="button" id="gp-export-csv-btn" class="btn btn-outline btn-sm">📥 تصدير Excel</button>
+            <button type="button" id="gp-print-btn" class="btn btn-outline btn-sm">🖨️ طباعة</button>
             <button type="button" id="gp-open-create-btn" class="btn btn-primary btn-md" style="font-weight: 700;">
               + إصدار تصريح خروج جديد
             </button>
@@ -139,7 +143,7 @@ async function loadGatePassData(schoolId) {
   allStudents = (await getStudents(schoolId)) || [];
 
   const badge = document.getElementById('gp-count-badge');
-  if (badge) badge.textContent = `${passesList.length} تصاريح`;
+  if (badge) badge.textContent = formatArabicCount(passesList.length, { zero: '0 تصريح', one: 'تصريح', two: 'تصريحان', few: 'تصاريح', many: 'تصريحًا' });
 
   const stuSelect = document.getElementById('gp-stu-select');
   if (stuSelect) {
@@ -243,6 +247,21 @@ function bindGatePassEvents(container) {
 
   openBtn.addEventListener('click', () => {
     panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+  });
+  document.getElementById('gp-export-csv-btn')?.addEventListener('click', () => {
+    exportToCsv(
+      'سجل_تصاريح_الخروج',
+      ['رقم التصريح', 'اسم الطالب', 'كود الطالب', 'السبب', 'المرافق', 'الحالة'],
+      passesList.map((p) => [p.passNumber || p.id, p.studentName, p.studentCode, p.reason || p.reasonLabel || '', p.companionName || 'ولي الأمر', p.status || 'pending'])
+    );
+  });
+  document.getElementById('gp-print-btn')?.addEventListener('click', async () => {
+    await printOfficialDocument({
+      title: 'سجل أذونات وتصاريح الخروج المبكر',
+      subtitle: `إجمالي السجلات: ${passesList.length}`,
+      tableHeaders: ['رقم التصريح', 'اسم الطالب', 'كود الطالب', 'السبب', 'المرافق', 'الحالة'],
+      tableRows: passesList.map((p) => [p.passNumber || p.id, p.studentName, p.studentCode, p.reason || p.reasonLabel || '—', p.companionName || 'ولي الأمر', p.status || 'pending']),
+    });
   });
   closeBtn.addEventListener('click', () => { panel.style.display = 'none'; });
 

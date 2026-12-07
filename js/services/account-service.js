@@ -187,6 +187,10 @@ export async function createAccountInvitation(invitation) {
   return postAuthenticated('/api/admin/account-invitations', invitation);
 }
 
+export async function revokeAccountInvitation(invitationId) {
+  return postAuthenticated('/api/admin/account-invitations/revoke', { invitationId });
+}
+
 export async function getManagedAccounts() {
   const result = await getAuthenticated('/api/admin/accounts');
   return {

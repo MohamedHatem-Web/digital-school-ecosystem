@@ -2,6 +2,7 @@ import { getCurrentUser } from '../auth.js';
 import {
   changeManagedAccountPassword,
   createAccountInvitation,
+  revokeAccountInvitation,
   deleteManagedAccount,
   getManagedAccounts,
   updateManagedAccountStatus,
@@ -85,13 +86,17 @@ function accountRow(account) {
 }
 
 function invitationRow(invitation) {
+  const id = invitation.invitationId || invitation.id || '';
+  const canRevoke = id && ['pending', 'expired'].includes(invitation.status);
   return `
     <tr>
       <td><strong>${escapeHtml(invitation.displayName || 'دعوة موظف')}</strong><br><small>${escapeHtml(invitation.email)}</small></td>
       <td>${escapeHtml(ROLE_LABELS[invitation.role] || invitation.role || ROLE_LABELS.unknown)}</td>
       <td><span class="${statusClass(invitation.status)}">${escapeHtml(STATUS_LABELS[invitation.status] || invitation.status)}</span></td>
       <td>${formatDate(invitation.expiresAt || invitation.createdAt)}</td>
-      <td><span style="color:var(--text-muted);">بانتظار التفعيل</span></td>
+      <td>${canRevoke
+        ? `<button type="button" class="btn btn-outline btn-sm" data-revoke-invitation="${escapeHtml(id)}" style="color:var(--color-danger-text);">إلغاء الدعوة</button>`
+        : '<span style="color:var(--text-muted);">بانتظار التفعيل</span>'}</td>
     </tr>`;
 }
 
@@ -168,7 +173,7 @@ export async function renderAccountManagementView(container) {
           <h2 class="panel-title">إنشاء حساب موظف</h2>
           <p style="margin:var(--space-1) 0 0;color:var(--text-muted);font-size:var(--text-xs);">أنشئ رابط دعوة أحادي الاستخدام وأرسله بنفسك للموظف عبر قناة آمنة؛ لا يُرسل بريد تلقائيًا.</p>
         </div>
-        <form id="account-invitation-form" class="panel-body" style="display:flex;flex-direction:column;gap:var(--space-4);">
+        <form id="account-invitation-form" class="panel-body" style="display:flex;flex-direction:column;gap:var(--space-4);" novalidate>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-3);">
             <div class="form-group">
               <label class="form-label" for="account-invitation-name">الاسم الرسمي *</label>
@@ -443,21 +448,55 @@ export async function renderAccountManagementView(container) {
 
   invitationForm.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const nameInput = container.querySelector('#account-invitation-name');
+    const emailInput = container.querySelector('#account-invitation-email');
+    const displayName = nameInput.value.trim();
+    const email = emailInput.value.trim().toLowerCase();
     const role = roleSelect.value;
+    if (!displayName) {
+      invitationStatus.textContent = 'يرجى استكمال: الاسم الرسمي.';
+      invitationStatus.style.color = 'var(--color-danger-text)';
+      nameInput.focus();
+      return;
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      invitationStatus.textContent = 'يرجى استكمال: البريد الإلكتروني الصحيح.';
+      invitationStatus.style.color = 'var(--color-danger-text)';
+      emailInput.focus();
+      return;
+    }
+    if (!role) {
+      invitationStatus.textContent = 'يرجى اختيار: نوع الحساب.';
+      invitationStatus.style.color = 'var(--color-danger-text)';
+      roleSelect.focus();
+      return;
+    }
     const classOption = classField instanceof HTMLSelectElement ? classField.selectedOptions[0] : null;
     const classId = classField instanceof HTMLSelectElement ? classField.value : classField.value.trim();
     const className = classOption?.dataset.name || classField.value.trim();
     const payload = {
-      displayName: container.querySelector('#account-invitation-name').value.trim(),
-      email: container.querySelector('#account-invitation-email').value.trim().toLowerCase(),
+      displayName,
+      email,
       role,
       schoolId: user.schoolId,
     };
     if (role === 'teacher') {
+      if (!subjectSelect.value) {
+        invitationStatus.textContent = 'يرجى اختيار: المادة الدراسية.';
+        invitationStatus.style.color = 'var(--color-danger-text)';
+        subjectSelect.focus();
+        return;
+      }
+      if (!classId) {
+        invitationStatus.textContent = 'يرجى اختيار: الفصل الدراسي.';
+        invitationStatus.style.color = 'var(--color-danger-text)';
+        classField.focus();
+        return;
+      }
       payload.subject = subjectSelect.value;
       payload.classId = classId;
       payload.className = className;
-      payload.weeklyHours = Number(hoursField.value);
+      payload.weeklyHours = Number(hoursField.value) || 1;
     }
 
     invitationSubmit.disabled = true;
@@ -501,6 +540,24 @@ export async function renderAccountManagementView(container) {
       invitationStatus.style.color = 'var(--color-danger-text)';
     } finally {
       invitationSubmit.disabled = false;
+    }
+  });
+
+  container.querySelector('#invitations-table-body')?.addEventListener('click', async (event) => {
+    const btn = event.target.closest('[data-revoke-invitation]');
+    if (!btn) return;
+    const invitationId = btn.dataset.revokeInvitation;
+    if (!invitationId || !window.confirm('هل تريد إلغاء هذه الدعوة وحذفها؟')) return;
+    btn.disabled = true;
+    try {
+      await revokeAccountInvitation(invitationId);
+      accountStatus.textContent = 'تم إلغاء الدعوة وحذفها بنجاح.';
+      accountStatus.style.color = 'var(--color-success-text)';
+      await loadAccounts();
+    } catch (error) {
+      btn.disabled = false;
+      accountStatus.textContent = error.message || 'تعذر إلغاء الدعوة.';
+      accountStatus.style.color = 'var(--color-danger-text)';
     }
   });
 

@@ -60,7 +60,9 @@
   </div>
 
   <script type="module">
+    import { initI18n } from '../js/i18n.js';
     import { getCurrentUser, getRoleDashboardUrl } from '../js/auth.js';
+    initI18n();
     const user = getCurrentUser();
     if (user?.role) {
       const dashboardUrl = getRoleDashboardUrl(user.role, user.schoolId);
