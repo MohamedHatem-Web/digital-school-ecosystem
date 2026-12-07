@@ -208,7 +208,7 @@
       const grid = document.getElementById('public-albums-grid');
       const emptyState = document.getElementById('public-empty-state');
 
-      let filtered = publicAlbums;
+      let filtered = publicAlbums.filter(a => Number(a.photoCount || 0) > 0);
       if (currentCategory !== 'all') {
         filtered = filtered.filter(a => a.categoryId === currentCategory);
       }

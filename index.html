@@ -417,6 +417,12 @@
           <span class="badge badge-accent">مدارس المنظومة</span>
           <h2 style="font-size:var(--text-2xl);font-weight:850;margin:var(--space-2) 0;">اختر المدرسة التي تريد دخولها</h2>
           <p style="color:var(--text-muted);margin:0;">تنتقل إلى بوابة المدرسة المنفصلة ومحتوياتها الخاصة بكل مدرسة.</p>
+          <div style="margin-top:var(--space-4);display:flex;justify-content:center;">
+            <a href="/verify.html" id="platform-root-verify-btn" class="btn btn-outline" style="display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;font-weight:700;font-size:14px;">
+              <span aria-hidden="true">🔍</span>
+              <span>التحقق من صحة المستندات الرسمية (QR)</span>
+            </a>
+          </div>
         </div>
         <div class="platform-directory-tools">
           <label class="platform-directory-search-label" for="platform-schools-search">ابحث عن مدرسة</label>
@@ -627,7 +633,9 @@
   </footer>
 
   <script type="module">
+    import { initI18n } from './js/i18n.js';
     import { initComponents } from './js/components.js?v=11.0';
+    initI18n();
     import { rememberApprovedTenantAccess } from './js/tenant-access.js';
     import { getCurrentUser } from './js/auth.js';
     import { getSchoolProfile, DEFAULT_SCHOOL_ID, listApprovedSchools } from './js/services/school-service.js';

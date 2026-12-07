@@ -320,7 +320,9 @@
   </div>
 
   <script type="module">
+    import { initI18n } from './js/i18n.js';
     import { getVerifiedDocument, VERIFIABLE_DOCUMENT_TYPES } from './js/services/qr-service.js';
+    initI18n();
 
     const tokenInput = document.getElementById('token-input');
     const verifyBtn = document.getElementById('verify-btn');

@@ -290,10 +290,10 @@
             جاري التحقق من الهوية والصلاحيات عبر الخادم السحابي...
           </div>
 
-          <form id="login-form">
+          <form id="login-form" novalidate>
             <div class="form-group">
-              <label class="form-label" for="user-email">كود الطالب الموحد أو البريد الإلكتروني <span class="required">*</span></label>
-              <input type="text" id="user-email" class="form-control" placeholder="أدخل كود الطالب (مثال: 2026101) أو البريد الرسمي" required autocomplete="username">
+              <label class="form-label" for="user-email">البريد الإلكتروني <span class="required">*</span></label>
+              <input type="email" id="user-email" class="form-control" placeholder="أدخل البريد الإلكتروني الرسمي" required autocomplete="username">
             </div>
 
             <div class="form-group">
@@ -428,7 +428,9 @@
   </div>
 
   <script type="module">
+    import { initI18n } from './js/i18n.js';
     import { loginWithEmailPassword, getRoleDashboardUrl, translateAuthError, getCurrentUser, logout } from './js/auth.js?v=11.0';
+    initI18n();
     import { getTenantSchoolSlug, getTenantSlug } from './js/tenant-router.js';
     import { initComponents, toggleTheme } from './js/components.js?v=11.0';
     import {
@@ -823,8 +825,20 @@
     // Standard Form Authentication with real Firebase credentials
     loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const email = document.getElementById('user-email').value.trim();
-      const password = document.getElementById('user-password').value;
+      const emailEl = document.getElementById('user-email');
+      const passEl = document.getElementById('user-password');
+      const email = emailEl.value.trim();
+      const password = passEl.value;
+      if (!email) {
+        showError('يرجى استكمال: البريد الإلكتروني.');
+        emailEl.focus();
+        return;
+      }
+      if (!password) {
+        showError('يرجى استكمال: كلمة المرور.');
+        passEl.focus();
+        return;
+      }
 
       setLoading(true);
       try {

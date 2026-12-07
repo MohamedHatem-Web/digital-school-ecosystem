@@ -91,9 +91,14 @@ service cloud.firestore {
           'token', 'documentType', 'documentTitle', 'studentName', 'studentCode',
           'grade', 'className', 'schoolName', 'academicYear', 'schoolId',
           'issuerName', 'issuerRole', 'issuedAt', 'status', 'serverCreatedAt'
-        ]) && hasRole(request.resource.data.schoolId, [
-          'director', 'student_affairs', 'teacher', 'social_affairs', 'tech_specialist', 'super_admin'
-        ]);
+        ]) && (
+          hasRole(request.resource.data.schoolId, [
+            'director', 'student_affairs', 'teacher', 'social_affairs', 'tech_specialist', 'super_admin'
+          ]) || (
+            request.resource.data.documentType in ['enrollment', 'report_card'] &&
+            canReadStudentCode(request.resource.data.schoolId, request.resource.data.studentCode)
+          )
+        );
       allow update: if hasRole(resource.data.schoolId, [
           'director', 'student_affairs', 'teacher', 'social_affairs', 'tech_specialist', 'super_admin'
         ]) &&
@@ -178,7 +183,7 @@ service cloud.firestore {
       }
 
       match /grades/{gradeId} {
-        allow read: if hasRole(schoolId, ['director', 'super_admin']) ||
+        allow read: if hasRole(schoolId, ['director', 'tech_specialist', 'super_admin']) ||
           (resource.data.keys().hasAny(['studentCode']) && resource.data.studentCode is string && teacherCanReadStudentCode(schoolId, resource.data.studentCode)) ||
           (resource.data.keys().hasAny(['studentCode']) && resource.data.studentCode is string && canReadStudentCode(schoolId, resource.data.studentCode));
         allow create: if hasRole(schoolId, ['director', 'super_admin']) ||

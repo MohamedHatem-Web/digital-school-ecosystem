@@ -128,8 +128,10 @@
   </footer>
   <script src="/js/platform-public.js" defer></script>
   <script type="module">
+    import { initI18n } from '/js/i18n.js';
     import { syncPublicDashboardEntry } from '/js/platform-session-cta.js';
     syncPublicDashboardEntry();
+    initI18n();
   </script>
 </body>
 </html>
